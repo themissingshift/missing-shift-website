@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Shift Score | Missing Shift</title>
-<meta name="description" content="The Shift Score: every car Missing Shift reviews gets a score out of 100, built from ten marks out of 10. Here is every score and exactly how it works.">
+<meta name="description" content="The Shift Score: every car Missing Shift reviews gets a score out of 100, built from ten marks out of 10 and ranked inside its own class. SUVs, sports cars, GTs, supercars, luxury cars and more.">
 <link rel="canonical" href="https://themissingshift.com/shift-score.html">
 <meta property="og:title" content="The Shift Score | Missing Shift">
 <meta property="og:description" content="Ten things, each out of 10. One score out of 100.">
@@ -36,6 +36,32 @@
 .sorts button{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(243,240,231,.35);background:transparent;color:var(--ch);font:700 14px 'Archivo',sans-serif;cursor:pointer}
 .sorts button[aria-pressed=true]{background:var(--ch);color:var(--ink);border-color:var(--ch)}
 .board{border-top:2px solid var(--ch)}
+.fl{display:grid;grid-template-columns:88px minmax(0,1fr);align-items:center;gap:12px}
+.fl>span{font-size:13px;font-weight:800;color:var(--co);text-transform:uppercase;letter-spacing:.06em;padding-bottom:26px}
+.fl .sorts{margin-bottom:10px}
+.sorts button sup{font-size:11px;margin-left:5px;opacity:.7}
+.sorts button.none{opacity:.45}
+.sorts button[aria-pressed=true]{opacity:1}
+@media(min-width:900px){.fl .sorts{flex-wrap:wrap;overflow:visible}}
+@media(max-width:600px){.fl{grid-template-columns:1fr;gap:0}.fl>span{padding-bottom:6px}}
+.clsnote{margin:12px 0 22px;font-size:clamp(19px,1.8vw,23px);line-height:1.25;color:var(--co);max-width:60ch}
+.grp{margin-top:34px}
+.grp:first-child{margin-top:0}
+.grp-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 0 10px;border-bottom:2px solid var(--ol)}
+.grp-h h3{font-size:clamp(20px,2.2vw,28px)}
+.grp-h a,.grp-h button{background:none;border:0;padding:0;font:700 14px 'Archivo',sans-serif;color:var(--co);text-decoration:underline;text-underline-offset:4px;cursor:pointer;white-space:nowrap}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,56px)}
+.vs p{margin:0;font-size:clamp(21px,2vw,26px);line-height:1.25;color:var(--co)}
+@media(max-width:800px){.vs{grid-template-columns:1fr}}
+.clsgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:clamp(28px,4vw,44px)}
+.cl{display:flex;flex-direction:column;gap:8px;text-align:left;background:rgba(243,240,231,.06);border:0;border-top:4px solid var(--co);color:var(--ch);padding:14px 14px 16px;cursor:pointer;font:inherit;min-height:150px}
+.cl.has{border-top-color:var(--ol)}
+.cl:hover{background:rgba(243,240,231,.12)}
+.cl b{font:900 clamp(13px,1vw,15px)/1.1 'Archivo',sans-serif;text-transform:uppercase}
+.cl em{font-size:17px;line-height:1.2;color:var(--co)}
+.cl small{margin-top:auto;font-size:13px;font-weight:800;color:var(--co)}
+@media(max-width:1100px){.clsgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.clsgrid{grid-template-columns:1fr 1fr}.cl{min-height:0}}
 .lr{border-bottom:1px solid rgba(243,240,231,.2)}
 .lr summary{list-style:none;display:grid;grid-template-columns:56px 128px minmax(0,1fr) auto auto;gap:clamp(12px,2vw,28px);align-items:center;padding:16px 0;cursor:pointer}
 .lr summary::-webkit-details-marker{display:none}
@@ -70,14 +96,25 @@
 <section class="ph"><div class="wrap">
   <p class="kick"><span class="tag">How we judge</span><span>One number out of 100</span></p>
   <h1 class="x shift">Shift Score</h1>
-  <p class="lede sf">Ten things, each marked out of 10, added up into one score out of 100. Every car is marked against its own segment, so a full size SUV is judged against full size SUVs. No secret weighting, no paid stars, and every mark is explained in the review.</p>
+  <p class="lede sf">Ten things, each marked out of 10, added up into one score out of 100. No secret weighting, no paid stars, and every mark is explained in the review.</p>
   <div class="gauge" aria-label="The ten parts of the Shift Score"><div class="row" id="gauge"></div>
     <div class="total"><span>Ten parts, ten points each</span><span><b>100</b> points</span></div></div>
 </div></section>
 
+<section class="sec wrap cls-intro">
+  <div class="sh"><h2 class="x shift">One score, many classes</h2></div>
+  <div class="vs">
+    <p class="sf">A family SUV and a Corvette should never fight for the same number. So every car is scored inside its class only. A 9 for Daily in a three row SUV and a 9 for Daily in a sports car mean very different things, and the score tells you how good a car is at being what it is.</p>
+    <p class="sf">That means an 85 SUV is not a better car than an 80 sports car. It is a better SUV. Pick a class below to see the real ranking.</p>
+  </div>
+  <div class="clsgrid" id="clsgrid"></div>
+</section>
+
 <section class="sec wrap" id="board">
   <div class="sh"><h2 class="x shift">Every score</h2></div>
-  <div class="sorts" id="sorts" role="group" aria-label="Sort by"></div>
+  <div class="fl"><span>Class</span><div class="sorts" id="classes" role="group" aria-label="Class"></div></div>
+  <div class="fl"><span>Rank by</span><div class="sorts" id="sorts" role="group" aria-label="Rank by"></div></div>
+  <p class="clsnote sf" id="clsnote"></p>
   <div class="board" id="list"></div>
 </section>
 
@@ -103,22 +140,43 @@ const bands=M.bands.map((b,i)=>{const hi=i?M.bands[i-1].min-1:100;return {...b,r
 document.getElementById('bands').innerHTML=bands.map(b=>`<div class="bd"><div class="r">${E(b.range)}</div><h3>${E(b.name)}</h3><p class="sf">${E(b.d)}</p></div>`).join('');
 document.getElementById('cats').innerHTML=C.map(c=>`<div class="cat"><h3 class="x">${E(c.k)}</h3><p class="sf">${E(c.d)}</p><span class="of">out of 10</span></div>`).join('');
 const R=M.reviews.map(r=>({...r,total:msTotal(r)}));
-const list=document.getElementById('list'), sorts=document.getElementById('sorts');
+const CL=(M.classes||[]).map(c=>({...c,s:msSlug(c.k),n:R.filter(r=>r.segment===c.k).length}));
+R.forEach(r=>{if(r.segment&&!CL.some(c=>c.k===r.segment))CL.push({k:r.segment,p:r.segment+'s',d:'',s:msSlug(r.segment),n:R.filter(x=>x.segment===r.segment).length})});
+const list=document.getElementById('list'), sorts=document.getElementById('sorts'), clsEl=document.getElementById('classes'), note=document.getElementById('clsnote');
 let key='Shift Score';
-function render(){
-  if(!R.length){list.innerHTML='<div class="empty" style="margin-top:20px"><p class="sf">The first Shift Scores arrive with our first reviews. Every car we test will land on this board, ranked.</p><a class="cta" href="newsletter.html">Hear about them first</a></div>';sorts.hidden=true;return}
-  const val=r=>key==='Shift Score'?r.total:+(r.scores[key]||0);
-  const rows=[...R].sort((a,b)=>val(b)-val(a)||b.total-a.total);
-  list.innerHTML=rows.map((r,i)=>{const band=msBand(r.total);
+let cls=(new URLSearchParams(location.search).get('c'))||'all';
+if(cls!=='all'&&!CL.some(c=>c.s===cls))cls='all';
+const val=r=>key==='Shift Score'?r.total:+(r.scores[key]||0);
+function row(r,i){const band=msBand(r.total);
     return `<details class="lr"><summary><span class="rk">${i+1}</span><div class="thumb"><img src="${E(r.img)}" alt="" loading="lazy"></div>
     <div><h3 class="x">${E(r.car)}${msTag(r)}</h3><p class="sf">${E(r.verdict)}</p><div class="band">${E(band.name)}${r.segment?'  ·  '+E(r.segment):''}${key!=='Shift Score'?'  ·  '+E(key)+' '+val(r)+' out of 10':''}</div></div>
     <div class="spark" aria-hidden="true">${C.map(c=>`<i style="height:${(r.scores[c.k]||0)*10}%"></i>`).join('')}</div>
     <span class="badge${String(r.total).length>2?' dec':''}" style="--d:76px"><span><b>${r.total}</b><small>SHIFT</small></span></span></summary>
     <div class="open"><div class="bars">${C.map(c=>`<div class="bar"><span>${E(c.k)}</span><span class="tr"><i style="width:${(r.scores[c.k]||0)*10}%"></i></span><span class="v">${r.scores[c.k]||0}</span></div>`).join('')}</div>
-    <div class="meta">${(r.spec||[]).map(E).join('<br>')}<p style="margin:16px 0 0"><a class="cta" style="background:var(--ch);color:var(--ink)" href="review.html#${E(r.slug)}">Read the full review</a></p></div></div></details>`}).join('');
+    <div class="meta">${(r.spec||[]).map(E).join('<br>')}<p style="margin:16px 0 0"><a class="cta" style="background:var(--ch);color:var(--ink)" href="review.html#${E(r.slug)}">Read the full review</a></p></div></div></details>`}
+const ranked=rs=>[...rs].sort((a,b)=>val(b)-val(a)||b.total-a.total);
+function drawClasses(){
+  clsEl.innerHTML=[{s:'all',p:'All classes',n:R.length},...CL].map(c=>`<button type="button" data-c="${c.s}" aria-pressed="${c.s===cls}" class="${c.n?'':'none'}">${E(c.p)}<sup>${c.n}</sup></button>`).join('');
+  document.getElementById('clsgrid').innerHTML=CL.map(c=>`<button type="button" class="cl${c.n?' has':''}" data-c="${c.s}"><b>${E(c.p)}</b><em class="sf">${E(c.d)}</em><small>${c.n?c.n+(c.n>1?' cars':' car')+' scored':'First scores coming'}</small></button>`).join('');
 }
+function render(){
+  if(!R.length){list.innerHTML='<div class="empty" style="margin-top:20px"><p class="sf">The first Shift Scores arrive with our first reviews. Every car we test will land on this board, ranked against its class.</p><a class="cta" href="newsletter.html">Hear about them first</a></div>';sorts.hidden=true;return}
+  if(cls==='all'){
+    note.textContent='Every car we have scored, ranked inside its own class. Scores are never compared across classes.';
+    list.innerHTML=CL.filter(c=>c.n).map(c=>`<div class="grp"><div class="grp-h"><h3 class="x">${E(c.p)}</h3><button type="button" data-c="${c.s}">Only ${E(msLc(c.p))}</button></div>${ranked(R.filter(r=>r.segment===c.k)).map(row).join('')}</div>`).join('')
+      +(R.some(r=>!r.segment)?`<div class="grp"><div class="grp-h"><h3 class="x">Unclassed</h3></div>${ranked(R.filter(r=>!r.segment)).map(row).join('')}</div>`:'');
+  }else{
+    const c=CL.find(x=>x.s===cls);
+    note.textContent=c.d?c.d+' Ranked against each other only.':'Ranked against each other only.';
+    const rs=ranked(R.filter(r=>r.segment===c.k));
+    list.innerHTML=rs.length?rs.map(row).join(''):`<div class="empty" style="margin-top:20px"><p class="sf">Nothing scored in ${E(msLc(c.p))} yet. The first one lands here the day its review goes live.</p><a class="cta" href="newsletter.html">Hear about it first</a></div>`;
+  }
+}
+function setClass(s,scroll){cls=s;const u=new URL(location.href);if(s==='all')u.searchParams.delete('c');else u.searchParams.set('c',s);history.replaceState(null,'',u);drawClasses();render();if(scroll)document.getElementById('board').scrollIntoView({behavior:'smooth'})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;setClass(b.dataset.c,!clsEl.contains(b))});
 sorts.innerHTML=['Shift Score',...C.map(c=>c.k)].map(k=>`<button type="button" data-k="${E(k)}" aria-pressed="${k===key}">${E(k)}</button>`).join('');
 sorts.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;key=b.dataset.k;sorts.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+drawClasses();
 render();
 msApplyShift();
 }

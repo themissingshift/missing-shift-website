@@ -4,7 +4,7 @@
    {title:'Title of the film', show:'Driven', car:'Car name', length:'14:05', img:'img/photo.jpg', url:'https://www.youtube.com/watch?v=XXXX'}
    For a YouTube Short, add vertical:true and use a tall photo.
 
-   REVIEW, add at the top of reviews. It opens at review.html#slug. Every category in scoring gets a mark out of 10 (half points allowed), with a one line note. Marks are given against the car's segment. The Shift Score is their total, out of 100:
+   REVIEW, add at the top of reviews. It opens at review.html#slug. Every category in scoring gets a mark out of 10 (half points allowed), with a one line note. Marks are given against the car's class only, so segment must be one of the classes listed further down (Full size SUV, Sports car, GT...). The Shift Score is their total, out of 100:
    {slug:'car-name', car:'Car name', segment:'Full size SUV', date:'January 2027', verdict:'One line verdict.', img:'img/photo.jpg', spec:['Engine','Power','One more fact'],
     youtube:'https://www.youtube.com/watch?v=XXXX',
     scores:{'Engine':9, 'Performance':9, 'Chassis':8, 'Design':9, 'Cabin':7, 'Tech':6, 'Daily':5, 'Value':6, 'Ownership':7, 'S Factor':9},
@@ -86,6 +86,20 @@ window.MS = {
     {k:'Value', d:'What it costs to buy and run against what it gives back. Rarity and resale count too.'},
     {k:'Ownership', d:'Living with it. Reliability record, servicing costs, parts and the people who can fix it.'},
     {k:'S Factor', d:'The core of the car. The one thing it does that nothing else does, and the reason you would choose it over everything else.'}
+  ],
+
+  /* Classes. Every car is scored against its own class only. The review's segment must match one k below. */
+  classes: [
+    {k:'Full size SUV', p:'Full size SUVs', d:'Three rows, seven seats and a family to carry. Judged on how well they do the job and still feel special.'},
+    {k:'Performance SUV', p:'Performance SUVs', d:'Two rows, high riding and properly fast. The school run at track day pace.'},
+    {k:'Sports car', p:'Sports cars', d:'Built for the long way home. Light, focused and all about the drive.'},
+    {k:'GT', p:'GTs', d:'Across a continent at speed, and fresh when you arrive.'},
+    {k:'Supercar', p:'Supercars', d:'The poster on the wall. Theatre, noise and serious pace.'},
+    {k:'Hypercar', p:'Hypercars', d:'The very top. Numbers off the scale and a price to match.'},
+    {k:'Luxury car', p:'Luxury cars', d:'Silence, craft and comfort. How it makes you feel at the end of a long day.'},
+    {k:'Super saloon', p:'Super saloons', d:'Four doors, a boot, and the pace of a supercar.'},
+    {k:'Hot hatch', p:'Hot hatches', d:'Small, practical and far quicker than it has any right to be.'},
+    {k:'Classic', p:'Classics', d:'Cars from another era, judged against the cars of their own time.'}
   ],
 
   bands: [

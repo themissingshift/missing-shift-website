@@ -31,6 +31,7 @@
 .big .badge small{font-size:13px}
 .big .bandname{font:900 clamp(18px,1.8vw,24px)/1 'Archivo',sans-serif;font-stretch:125%;text-transform:uppercase}
 .big .of{font-size:14px;font-weight:700;color:var(--co)}
+.big .of a{color:inherit;text-decoration:underline;text-decoration-color:var(--ol);text-decoration-thickness:2px;text-underline-offset:4px}
 @media(max-width:900px){.rh::after{display:none}.rh .wrap{position:static;padding-top:28px}}
 @media(max-width:760px){.rh .wrap{grid-template-columns:1fr}.big{justify-items:start;grid-template-columns:auto 1fr;text-align:left;align-items:center}.big .badge{--d:120px;grid-row:1/3}}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding-block:14px;border-bottom:1px solid rgba(243,240,231,.14);position:sticky;top:68px;z-index:20;background:rgba(21,21,21,.95);scrollbar-width:none}
@@ -112,7 +113,7 @@ function render(){
     <div class="wrap">
       <div><p class="kick"><a href="reviews.html">Review</a><span>${E(r.date||'')}</span>${msTag(r)}</p>
         <h1 class="x shift">${E(r.car)}</h1><p class="verdict sf">${E(r.verdict)}</p></div>
-      <div class="big"><span class="badge"><span><b>${t}</b><small>SHIFT SCORE</small></span></span><div class="bandname">${E(band.name)}</div><div class="of">out of 100${r.segment?'  ·  '+E(r.segment):''}</div></div>
+      <div class="big"><span class="badge"><span><b>${t}</b><small>SHIFT SCORE</small></span></span><div class="bandname">${E(band.name)}</div><div class="of">out of 100${r.segment?'  ·  <a href="shift-score.html?c='+msSlug(r.segment)+'#board">'+E(r.segment)+'</a>':''}</div></div>
     </div>
   </section>
   <nav class="tabs wrap" aria-label="In this review"><a href="#${E(r.slug)}" data-go="film">The film</a><a href="#${E(r.slug)}" data-go="marks">The ten marks</a><a href="#${E(r.slug)}" data-go="sfactor">S Factor</a>${(r.article||[]).length?`<a href="#${E(r.slug)}" data-go="story">The story</a>`:''}</nav>
@@ -123,7 +124,7 @@ function render(){
   <section class="sec wrap" id="marks" style="padding-top:0">
     <div class="sh"><h2 class="x shift">The ten marks</h2><a href="shift-score.html">How the Shift Score works</a></div>
     <div class="marks">${C.map(c=>{const v=+(r.scores[c.k]||0);return `<div class="mk${c.k==='S Factor'?' sf':''}"><h3 class="x">${E(c.k)}</h3><span class="tr"><i style="width:${v*10}%"></i></span><span class="v">${v}</span><p class="sf">${E(notes[c.k]||'')}</p></div>`}).join('')}
-      <div class="mk"><span class="total">Shift Score${r.segment?'<br><small style="font-weight:700;color:var(--co)">Against '+E(r.segment.toLowerCase())+'s</small>':''}</span><span class="v" style="grid-column:3">${t}</span><p class="sf">${E(band.name)}. ${E(band.d)}</p></div></div>
+      <div class="mk"><span class="total">Shift Score${r.segment?'<br><small style="font-weight:700;color:var(--co)">Against other <a href="shift-score.html?c='+msSlug(r.segment)+'#board" style="color:inherit">'+E(msLc(msClass(r).p))+'</a></small>':''}</span><span class="v" style="grid-column:3">${t}</span><p class="sf">${E(band.name)}. ${E(band.d)}</p></div></div>
   </section>
   <section class="sfb sec" id="sfactor"><div class="wrap in">
     <div><h2 class="x shift">S Factor</h2>${sf.title?`<h3>${E(sf.title)}</h3>`:''}${sf.text?`<p class="sf">${E(sf.text)}</p>`:''}</div>
