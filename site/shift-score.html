@@ -70,7 +70,7 @@
 <section class="ph"><div class="wrap">
   <p class="kick"><span class="tag">How we judge</span><span>One number out of 100</span></p>
   <h1 class="x shift">Shift Score</h1>
-  <p class="lede sf">Ten things, each marked out of 10, added up into one score out of 100. No secret weighting, no paid stars. Every mark is explained in the review.</p>
+  <p class="lede sf">Ten things, each marked out of 10, added up into one score out of 100. Every car is marked against its own segment, so a full size SUV is judged against full size SUVs. No secret weighting, no paid stars, and every mark is explained in the review.</p>
   <div class="gauge" aria-label="The ten parts of the Shift Score"><div class="row" id="gauge"></div>
     <div class="total"><span>Ten parts, ten points each</span><span><b>100</b> points</span></div></div>
 </div></section>
@@ -111,9 +111,9 @@ function render(){
   const rows=[...R].sort((a,b)=>val(b)-val(a)||b.total-a.total);
   list.innerHTML=rows.map((r,i)=>{const band=msBand(r.total);
     return `<details class="lr"><summary><span class="rk">${i+1}</span><div class="thumb"><img src="${E(r.img)}" alt="" loading="lazy"></div>
-    <div><h3 class="x">${E(r.car)}${msTag(r)}</h3><p class="sf">${E(r.verdict)}</p><div class="band">${E(band.name)}${key!=='Shift Score'?'  ·  '+E(key)+' '+val(r)+' out of 10':''}</div></div>
+    <div><h3 class="x">${E(r.car)}${msTag(r)}</h3><p class="sf">${E(r.verdict)}</p><div class="band">${E(band.name)}${r.segment?'  ·  '+E(r.segment):''}${key!=='Shift Score'?'  ·  '+E(key)+' '+val(r)+' out of 10':''}</div></div>
     <div class="spark" aria-hidden="true">${C.map(c=>`<i style="height:${(r.scores[c.k]||0)*10}%"></i>`).join('')}</div>
-    <span class="badge" style="--d:76px"><span><b>${r.total}</b><small>SHIFT</small></span></span></summary>
+    <span class="badge${String(r.total).length>2?' dec':''}" style="--d:76px"><span><b>${r.total}</b><small>SHIFT</small></span></span></summary>
     <div class="open"><div class="bars">${C.map(c=>`<div class="bar"><span>${E(c.k)}</span><span class="tr"><i style="width:${(r.scores[c.k]||0)*10}%"></i></span><span class="v">${r.scores[c.k]||0}</span></div>`).join('')}</div>
     <div class="meta">${(r.spec||[]).map(E).join('<br>')}<p style="margin:16px 0 0"><a class="cta" style="background:var(--ch);color:var(--ink)" href="review.html#${E(r.slug)}">Read the full review</a></p></div></div></details>`}).join('');
 }

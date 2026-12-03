@@ -44,6 +44,7 @@ body{background:var(--ink);color:var(--ch)}
 /* score bits */
 .badge{display:inline-grid;place-items:center;width:var(--d,72px);height:var(--d,72px);border-radius:50%;background:var(--ol);color:var(--ch);flex:none;text-align:center;line-height:1}
 .badge b{font:900 calc(var(--d,72px)*.38)/1 'Archivo',sans-serif;font-stretch:125%;display:block}
+.badge.dec b{font-size:calc(var(--d,72px)*.29)}
 .badge small{font-size:10px;font-weight:800;letter-spacing:.02em;opacity:.85;display:block;margin-top:2px}
 .bars{display:grid;gap:8px}
 .bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.2em;gap:12px;align-items:center;font-size:14px;font-weight:700}
