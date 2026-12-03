@@ -1,0 +1,67 @@
+/* VOICE: loud, quick, a car magazine you read with the engine still ticking
+   IDEA: the Shifted S, a letter cut through the middle and knocked out of gear
+   PICTURE: real road and track photography, full bleed, headlines cut like the logo
+   COLOUR and TYPE: olive drab, chalk, ink, concrete. Archivo Expanded Black with Instrument Serif italic
+   LAYOUT: three homepage directions sharing one header, one shift device and one footer */
+:root{--ol:#4F5B22;--ol2:#3E481A;--ch:#F3F0E7;--ink:#151515;--co:#B5B1A7;--mut:#5E5A53}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.55 'Archivo',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.x{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:900;text-transform:uppercase;line-height:.9;letter-spacing:-.01em;margin:0}
+.sf{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:0}
+.wrap{max-width:1320px;margin:0 auto;padding-inline:max(4vw,16px)}
+
+/* the logo mark */
+.ss{position:relative;display:inline-block;font:900 var(--s,40px)/1 'Archivo',sans-serif;font-stretch:125%;width:calc(var(--s,40px)*.86);height:var(--s,40px);flex:none}
+.ss span{position:absolute;left:0;top:0}
+.ss .t{clip-path:inset(0 0 53% 0);color:var(--a,currentColor)}
+.ss .b{clip-path:inset(53% 0 0 0);color:var(--b,var(--ol));transform:translate(calc(var(--s,40px)*.1),calc(var(--s,40px)*.02))}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .wm{font-size:15px;line-height:.92}
+
+/* the shift device for headlines: every line cut in two, bottom half knocked over */
+.shift{position:relative;line-height:1;margin:0}
+.shift .t,.shift .b{display:block;-webkit-background-clip:text;background-clip:text;color:transparent;background-size:100% 1em;background-repeat:repeat-y}
+.shift .t{background-image:linear-gradient(to bottom,var(--st,var(--ink)) 0 47%,transparent 47%)}
+.shift .b{position:absolute;inset:0;background-image:linear-gradient(to bottom,transparent 0 53%,var(--sb,var(--ol)) 53%);transform:translate(.07em,.02em);pointer-events:none}
+
+/* header */
+.hd{position:sticky;top:0;z-index:20}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;flex-wrap:wrap}
+.nav{display:flex;gap:clamp(14px,2.4vw,32px);font-weight:700;font-size:15px;flex-wrap:wrap}
+.nav a{padding:10px 0}
+.nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.cta{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;border-radius:999px;font-weight:800;font-size:15px;border:0;cursor:pointer;font-family:inherit}
+.cta:focus-visible,a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--ol);outline-offset:3px}
+@media(max-width:760px){.nav{display:none}.hd .wrap{min-height:58px}}
+
+/* play badge */
+.play{display:inline-grid;place-items:center;width:var(--p,56px);height:var(--p,56px);border-radius:50%;background:var(--ch);color:var(--ink);flex:none}
+.play svg{width:38%;height:38%;margin-left:8%}
+.dur{position:absolute;right:10px;bottom:10px;background:var(--ink);color:var(--ch);font-size:13px;font-weight:700;padding:3px 8px;border-radius:4px}
+.thumb{position:relative;overflow:hidden;background:var(--co)}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+a:hover .thumb img{transform:scale(1.04)}
+@media(prefers-reduced-motion:reduce){a:hover .thumb img{transform:none}html{scroll-behavior:auto}}
+
+/* score */
+.score{font:900 clamp(40px,5vw,64px)/.85 'Archivo',sans-serif;font-stretch:125%}
+.score small{font-size:.32em;font-weight:800;opacity:.6;margin-left:2px}
+
+/* newsletter */
+.nl form{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.nl input{flex:1 1 240px;min-height:52px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;padding:0 20px;font:16px 'Archivo',sans-serif}
+.nl input::placeholder{color:inherit;opacity:.6}
+.nl .ok{display:none;margin-top:14px;font-weight:700}
+.nl.done form{display:none}.nl.done .ok{display:block}
+
+/* footer */
+.ft{padding:56px 0 36px}
+.ft .grid{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:32px}
+.ft h4{margin:0 0 12px;font-size:14px;font-weight:800;opacity:.65}
+.ft ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
+.ft .legal{margin-top:44px;padding-top:20px;border-top:1px solid currentColor;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;opacity:.7}
+@media(max-width:800px){.ft .grid{grid-template-columns:1fr 1fr}.ft .grid>div:first-child{grid-column:1/-1}}
+.sample{font-size:13px;opacity:.6;margin:0}
