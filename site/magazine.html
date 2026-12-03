@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Magazine | Missing Shift</title>
+<meta name="description" content="Missing Shift magazine: long reads, big photographs and every Shift Score, printed on thick paper. Issue 01 is in the works.">
+<link rel="canonical" href="https://themissingshift.com/magazine.html">
+<meta property="og:title" content="The Magazine | Missing Shift">
+<meta property="og:description" content="Long reads, big photographs, printed on thick paper. Issue 01 is in the works.">
+<meta property="og:image" content="https://themissingshift.com/og.jpg">
+<meta name="theme-color" content="#151515">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="pages.css">
+<style>
+/* VOICE: a printed issue on the table, heavy paper, calm and confident
+   IDEA: the magazine cover itself, and its contents page
+   PICTURE: Issue 01 cover, tilted, with the masthead
+   COLOUR and TYPE: ink ground, chalk paper band for the contents, olive for actions
+   LAYOUT: hero with the cover, the sections of every issue, how it is made, reserve */
+.mh{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;padding-block:clamp(48px,7vw,96px)}
+.mh h1{font-size:clamp(42px,6.2vw,96px)}
+.mh .lede{font-size:clamp(22px,2.5vw,32px);line-height:1.2;color:var(--co);margin:20px 0 0;max-width:30ch}
+.mh .kick{font-weight:800;font-size:14px;color:var(--co);margin:0 0 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.mh .kick .tag{background:var(--ol);color:var(--ch);padding:4px 10px;border-radius:4px}
+.cv{position:relative;aspect-ratio:2/3;width:100%;max-width:430px;justify-self:center;border-radius:4px;overflow:hidden;box-shadow:0 50px 90px -30px rgba(0,0,0,.95),0 0 0 1px rgba(243,240,231,.1);transform:rotate(3deg)}
+.cv img{width:100%;height:100%;object-fit:cover}
+.cv .mast{position:absolute;top:6%;left:7%;right:7%;color:var(--ink)}
+.cv .mast .x{font-size:clamp(30px,3.8vw,48px)}
+.cv .mast .sf{font-size:22px;margin-top:6px}
+@media(max-width:800px){.mh{grid-template-columns:1fr}.cv{order:-1;max-width:300px}}
+.paper{background:var(--ch);color:var(--ink)}
+.paper .shift{--st:var(--ink);--sb:var(--ol)}
+.toc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,44px);border-top:2px solid var(--ink)}
+.toc div{padding:22px 0;border-bottom:1px solid rgba(21,21,21,.25)}
+.toc h3{font-size:clamp(22px,2.4vw,32px)}
+.toc p{margin:8px 0 0;font-size:clamp(19px,1.8vw,23px);line-height:1.25;color:var(--mut)}
+@media(max-width:900px){.toc{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.toc{grid-template-columns:1fr}}
+.made{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.made div{border-top:4px solid var(--ol);padding-top:14px;font:900 clamp(16px,1.6vw,21px)/1.1 'Archivo',sans-serif;font-stretch:125%;text-transform:uppercase}
+@media(max-width:800px){.made{grid-template-columns:1fr 1fr}}
+.rsv{background:var(--ol)}
+.rsv .shift{--sb:var(--ink)}
+.rsv h2{font-size:clamp(36px,6vw,84px)}
+.rsv p.sf{font-size:clamp(22px,2.4vw,30px);margin:14px 0 0;max-width:34ch;line-height:1.2}
+.rsv .cta{background:var(--ink);color:var(--ch)}
+</style>
+</head>
+<body data-page="magazine">
+<header class="hd" id="hd"></header>
+<main>
+<section class="wrap mh">
+  <div>
+    <p class="kick"><span class="tag" id="st"></span><span id="iss"></span></p>
+    <h1 class="x shift">The magazine</h1>
+    <p class="lede sf" id="lede"></p>
+    <div class="nl" style="margin-top:6px">
+      <form class="signup" method="POST" action="/api/newsletter">
+        <input type="hidden" name="source" value="magazine">
+        <p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+        <input type="email" name="email" required placeholder="Your email address" aria-label="Email address" autocomplete="email">
+        <button class="cta" type="submit" style="background:var(--ch);color:var(--ink)">Reserve Issue 01</button>
+      </form>
+      <div class="ok">Reserved. You will hear first when Issue 01 can be ordered.</div>
+      <div class="err">That didn't go through. Try again, or write to contact@themissingshift.com.</div>
+      <p class="fine">No payment now. You join The Gearbox and hear first, the day Issue 01 can be ordered.</p>
+    </div>
+  </div>
+  <div class="cv"><img src="img/cover_mountain.jpg" alt="Cover of Missing Shift magazine, a car on a mountain road"><div class="mast"><span class="x">Missing<br>Shift</span><div class="sf" id="cn"></div></div></div>
+</section>
+
+<section class="paper sec"><div class="wrap">
+  <div class="sh"><h2 class="x shift">In every issue</h2></div>
+  <div class="toc" id="toc"></div>
+</div></section>
+
+<section class="sec wrap">
+  <div class="sh"><h2 class="x shift">Made to keep</h2></div>
+  <div class="made" id="made"></div>
+</section>
+
+<section class="rsv sec"><div class="wrap">
+  <h2 class="x shift">Want it first?</h2>
+  <p class="sf">Subscribers to The Gearbox get the first copies of every issue, before anyone else.</p>
+  <p style="margin-top:22px"><a class="cta" href="newsletter.html">Join The Gearbox</a></p>
+</div></section>
+</main>
+<footer class="ft" id="ft"></footer>
+<script src="content.js"></script>
+<script src="site.js"></script>
+<script>
+{
+const I=window.MS.issue, E=msEsc;
+document.getElementById('st').textContent=I.status;
+document.getElementById('iss').textContent=I.n;
+document.getElementById('cn').textContent=I.n;
+document.getElementById('lede').textContent=I.lede;
+document.getElementById('toc').innerHTML=I.sections.map(s=>`<div><h3 class="x">${E(s.k)}</h3><p class="sf">${E(s.d)}</p></div>`).join('');
+document.getElementById('made').innerHTML=I.made.map(m=>`<div>${E(m)}</div>`).join('');
+msApplyShift();
+}
+</script>
+</body>
+</html>

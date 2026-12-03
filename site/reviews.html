@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reviews | Missing Shift</title>
+<meta name="description" content="Missing Shift car reviews, each with a Shift Score out of 100, and the cars we are testing next.">
+<link rel="canonical" href="https://themissingshift.com/reviews.html">
+<meta property="og:title" content="Reviews | Missing Shift">
+<meta property="og:description" content="Every review, every Shift Score, and the cars coming next.">
+<meta property="og:image" content="https://themissingshift.com/og.jpg">
+<meta name="theme-color" content="#151515">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="pages.css">
+<style>
+/* VOICE: the reviews section of a fat car magazine, confident verdicts
+   IDEA: a wall of road test cards, each stamped with its Shift Score
+   PICTURE: big car photos with the olive score stamp on each
+   COLOUR and TYPE: ink ground, chalk type, olive stamps, concrete detail
+   LAYOUT: hero, review cards with score breakdowns, then the coming up list */
+.rg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,32px)}
+.rc{background:#1d1d1d;border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.rc .ph2{position:relative}
+.rc .thumb{aspect-ratio:16/9}
+.rc .badge{position:absolute;right:16px;bottom:-30px;box-shadow:0 0 0 6px #1d1d1d}
+.rc .in{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.rc .date{font-size:13px;font-weight:800;color:var(--co);padding-right:90px}
+.rc h3{font-size:clamp(22px,2.4vw,30px);padding-right:80px}
+.rc p{margin:0;font-size:clamp(20px,1.9vw,24px);line-height:1.2;color:var(--co)}
+.rc .spec{font-size:14px;font-weight:700;color:var(--co)}
+.rc .go{margin-top:auto;border-top:1px solid rgba(243,240,231,.18);padding-top:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:800;font-size:15px}
+.rc:hover h3{text-decoration:underline;text-decoration-color:var(--ol);text-decoration-thickness:4px;text-underline-offset:6px}
+.rc:hover .thumb img{transform:scale(1.04)}
+.rc summary{cursor:pointer;font-weight:800;font-size:15px;min-height:32px;display:flex;align-items:center}
+.rc details .bars{margin-top:12px}
+.rc .band{font-weight:800;font-size:14px;margin-top:12px}
+@media(max-width:760px){.rg{grid-template-columns:1fr}}
+.up{border-top:2px solid var(--ch)}
+.ur{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) minmax(0,1.6fr);gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid rgba(243,240,231,.2)}
+.ur .w{font:900 clamp(18px,1.8vw,24px)/1.05 'Archivo',sans-serif;font-stretch:125%;text-transform:uppercase;color:var(--co)}
+.ur h3{font-size:clamp(20px,2.2vw,28px)}
+.ur p{margin:0;font-size:clamp(20px,1.9vw,24px);line-height:1.25;color:var(--co)}
+@media(max-width:700px){.ur{grid-template-columns:1fr;gap:6px}}
+.ask{margin-top:28px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:clamp(20px,1.9vw,24px)}
+.ask .cta{background:var(--ch);color:var(--ink)}
+</style>
+</head>
+<body data-page="reviews">
+<header class="hd" id="hd"></header>
+<main>
+<section class="ph"><div class="wrap">
+  <p class="kick"><span class="tag">Road tests</span><span>Every car gets a Shift Score</span></p>
+  <h1 class="x shift">Reviews</h1>
+  <p class="lede sf">Real roads, real weather, real money. Every review ends with a Shift Score out of 100, and we show you every mark that built it.</p>
+</div></section>
+
+<section class="sec wrap">
+  <div class="sh"><h2 class="x shift">Latest</h2><a href="shift-score.html">How the Shift Score works</a></div>
+  <div id="rg"></div>
+</section>
+
+<section class="sec wrap" style="padding-top:0" id="next">
+  <div class="sh"><h2 class="x shift">Coming up</h2></div>
+  <p class="intro sf">The cars on our list right now. Subscribe to The Gearbox to know the day each review lands.</p>
+  <div id="up"></div>
+  <div class="ask"><span class="sf">Got a car we should drive?</span><a class="cta" href="mailto:contact@themissingshift.com?subject=A%20car%20for%20Missing%20Shift">Send us a car</a></div>
+</section>
+</main>
+<footer class="ft" id="ft"></footer>
+<script src="content.js"></script>
+<script>if(location.protocol==='file:')document.write('<script src="preview.js"><\/script>')</script>
+<script src="site.js"></script>
+<script>
+{
+const M=window.MS, E=msEsc, C=M.scoring;
+const rg=document.getElementById('rg');
+if(M.reviews.length){
+  rg.className='rg';
+  rg.innerHTML=M.reviews.map(r=>{const t=msTotal(r),b=msBand(t);
+  return `<a class="rc" href="review.html#${E(r.slug)}"><div class="ph2"><div class="thumb"><img src="${E(r.img)}" alt="${E(r.car)}" loading="lazy"></div><span class="badge" style="--d:84px"><span><b>${t}</b><small>SHIFT</small></span></span></div>
+  <div class="in"><div class="date">${E(r.date||'')}${msTag(r)}</div><h3 class="x">${E(r.car)}</h3><p class="sf">${E(r.verdict)}</p><div class="spec">${(r.spec||[]).map(E).join('  ·  ')}</div>
+  <div class="go"><span>${t} out of 100  ·  ${E(b.name)}</span><span class="textlink">Read the review</span></div></div></a>`}).join('');
+}else{
+  rg.innerHTML='<div class="empty"><p class="sf">Our first reviews are being filmed now. Each one lands here with its full Shift Score.</p><a class="cta" href="newsletter.html">Tell me when they land</a></div>';
+}
+const up=document.getElementById('up');
+if(M.upcoming.length){
+  up.className='up';
+  up.innerHTML=M.upcoming.map(u=>`<div class="ur"><div class="w">${E(u.when)}</div><h3 class="x">${E(u.car)}${u.sample?'<span class="sample-tag">Sample</span>':''}</h3><p class="sf">${E(u.note)}</p></div>`).join('');
+}else{
+  up.innerHTML='<div class="empty"><p class="sf">The list of cars coming up will be announced here soon.</p></div>';
+}
+msApplyShift();
+}
+</script>
+</body>
+</html>

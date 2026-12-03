@@ -1,0 +1,72 @@
+/* Night Shift theme shared by every page. brand.css holds the tokens, the logo mark and the cut headline. */
+:root{color-scheme:dark}
+body{background:var(--ink);color:var(--ch)}
+.shift{--st:var(--ch);--sb:var(--co)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* header */
+.hd{position:sticky;top:0;z-index:30;background:rgba(21,21,21,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(243,240,231,.12)}
+.hd.overlay{position:absolute;left:0;right:0;background:transparent;border:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+.hd .ss{--b:var(--co)}
+.hd .wrap{flex-wrap:nowrap}
+.nav a[aria-current=page]{text-decoration:underline;text-decoration-color:var(--ol);text-decoration-thickness:3px;text-underline-offset:8px}
+.cta.sub{background:var(--ol);color:var(--ch);flex:none}
+.menu{display:none;width:44px;height:44px;border:0;border-radius:50%;background:rgba(243,240,231,.1);color:var(--ch);cursor:pointer;flex:none;position:relative}
+.menu span:not(.vh){position:absolute;left:13px;right:13px;height:2px;background:currentColor;transition:transform .2s}
+.menu span:nth-child(1){top:18px}.menu span:nth-child(2){top:25px}
+.hd.open .menu span:nth-child(1){transform:translateY(3.5px) rotate(45deg)}
+.hd.open .menu span:nth-child(2){transform:translateY(-3.5px) rotate(-45deg)}
+@media(max-width:900px){
+  .menu{display:block}
+  .cta.sub{display:none}
+  .hd .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--ink);padding:8px max(4vw,16px) 20px;border-bottom:1px solid rgba(243,240,231,.15)}
+  .hd.open .nav{display:flex}
+  .hd .nav a{padding:14px 0;font-size:20px;border-bottom:1px solid rgba(243,240,231,.1)}
+}
+
+/* page hero for inner pages */
+.ph{padding:clamp(56px,9vw,120px) 0 clamp(36px,5vw,64px);border-bottom:1px solid rgba(243,240,231,.14)}
+.ph .kick{font-weight:800;font-size:14px;color:var(--co);margin:0 0 16px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.ph .kick .tag{background:var(--ol);color:var(--ch);padding:4px 10px;border-radius:4px}
+.ph h1{font-size:clamp(48px,9vw,140px);max-width:12ch}
+.ph .lede{font-size:clamp(22px,2.6vw,32px);line-height:1.2;color:var(--co);max-width:34ch;margin:22px 0 0}
+
+/* sections */
+.sec{padding-block:clamp(48px,7vw,96px)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.sh h2{font-size:clamp(30px,4.4vw,56px)}
+.sh a,.textlink{font-weight:800;border-bottom:2px solid currentColor}
+.intro{font-size:clamp(20px,2vw,26px);line-height:1.25;color:var(--co);max-width:42ch;margin:-6px 0 28px}
+.empty{border:1px dashed rgba(243,240,231,.3);border-radius:8px;padding:clamp(24px,4vw,44px);text-align:center}
+.empty p{margin:0 auto;max-width:42ch;font-size:clamp(20px,2vw,26px);line-height:1.25;color:var(--co)}
+.empty .cta{margin-top:20px;background:var(--ch);color:var(--ink)}
+
+/* score bits */
+.badge{display:inline-grid;place-items:center;width:var(--d,72px);height:var(--d,72px);border-radius:50%;background:var(--ol);color:var(--ch);flex:none;text-align:center;line-height:1}
+.badge b{font:900 calc(var(--d,72px)*.38)/1 'Archivo',sans-serif;font-stretch:125%;display:block}
+.badge small{font-size:10px;font-weight:800;letter-spacing:.02em;opacity:.85;display:block;margin-top:2px}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.2em;gap:12px;align-items:center;font-size:14px;font-weight:700}
+.bar .tr{height:10px;border-radius:5px;background:rgba(243,240,231,.12);overflow:hidden}
+.bar .tr i{display:block;height:100%;background:var(--co);border-radius:5px}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums}
+.spark{display:flex;align-items:flex-end;gap:3px;height:38px}
+.spark i{width:7px;background:var(--co);border-radius:2px 2px 0 0;opacity:.85}
+.sample-tag{display:inline-block;font-size:12px;font-weight:800;background:#3a3a3a;color:var(--co);padding:2px 8px;border-radius:4px;margin-left:8px;vertical-align:middle}
+
+/* forms */
+.nl form{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;max-width:640px}
+.nl .cta{min-height:52px}
+.nl .err{display:none;margin-top:14px;font-weight:700}
+.nl.fail .err{display:block}
+.hp{position:absolute;left:-9999px}
+.fine{font-size:14px;opacity:.75;margin:14px 0 0}
+
+/* footer */
+.ft .ss{--b:var(--co)}
+.ft a:hover{text-decoration:underline}
+.ft .about{max-width:34ch;margin:18px 0 0;opacity:.8}
+
+/* preview notice, only on your Mac */
+.pv{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);white-space:nowrap;z-index:50;background:var(--ch);color:var(--ink);font:700 13px/1.3 'Archivo',sans-serif;padding:8px 14px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.4);text-align:center}
+@media(max-width:600px){.pv{font-size:11px;padding:6px 10px;white-space:normal;width:max-content;max-width:calc(100vw - 24px)}}

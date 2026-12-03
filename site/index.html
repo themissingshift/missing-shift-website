@@ -24,38 +24,30 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="pages.css">
 <style>
 /* VOICE: a cinema before the lights go down, the film comes first
-   IDEA: a streaming channel for car films, with a spec sheet for every review
+   IDEA: a streaming channel for car films, with a Shift Score for every review
    PICTURE: a racing car filling the first screen, the headline cut over it
    COLOUR and TYPE: ink owns the page, chalk type, concrete for the knocked half, olive for actions
-   LAYOUT: full screen hero, shows rail, scoring sheet, magazine, olive newsletter, footer */
-:root{color-scheme:dark}
-body{background:var(--ink);color:var(--ch)}
-.hd{position:absolute;left:0;right:0;top:0;background:transparent}
-.hd .ss{--b:var(--co)}
-.hd .cta{background:var(--ol);color:var(--ch)}
+   LAYOUT: hero, shows or films, Shift Score, reviews and coming up, magazine, newsletter */
 .hero{position:relative;min-height:min(100svh,940px);display:flex;align-items:flex-end;overflow:hidden}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(21,21,21,.96) 0,rgba(21,21,21,.55) 45%,rgba(21,21,21,.25) 75%,rgba(21,21,21,.6) 100%)}
 .hero .wrap{position:relative;z-index:2;width:100%;padding-block:120px clamp(36px,6vw,72px)}
 .hero .meta{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-weight:800;font-size:14px;margin-bottom:18px}
 .hero .meta .tag{background:var(--ol);padding:4px 10px;border-radius:4px}
-.shift{--st:var(--ch);--sb:var(--co)}
 .hero h1{font-size:clamp(46px,8.4vw,132px);max-width:12ch}
 .hero .lede{font-size:clamp(22px,2.4vw,30px);line-height:1.2;max-width:32ch;margin:22px 0 0}
 .hero .act{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
 .cta.p{background:var(--ch);color:var(--ink);min-height:54px;padding:0 26px 0 10px;gap:14px}
 .cta.p .play{--p:40px;background:var(--ol);color:var(--ch)}
 .cta.s{background:transparent;color:var(--ch);border:2px solid var(--ch);min-height:54px}
-.sec{padding-block:clamp(48px,7vw,96px)}
-.sh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
-.sh h2{font-size:clamp(30px,4.4vw,56px)}
-.sh a{font-weight:800;border-bottom:2px solid currentColor}
-.intro{font-size:clamp(20px,2vw,26px);line-height:1.25;color:var(--co);max-width:40ch;margin:-8px 0 28px}
 .rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
 .rail>a,.rail>div{flex:0 0 clamp(250px,26vw,360px);scroll-snap-align:start}
 .rail .thumb{aspect-ratio:16/9;border-radius:6px;background:#2a2a2a}
+.rail>a.v{flex-basis:clamp(200px,18vw,250px)}
+.rail>a.v .thumb{aspect-ratio:9/16}
 .rail .thumb .play{position:absolute;left:12px;bottom:12px;--p:40px;opacity:0;transition:opacity .2s}
 .rail a:hover .play,.rail a:focus-visible .play{opacity:1}
 .rail h3{margin:12px 0 2px;font-size:17px;line-height:1.25;font-weight:800}
@@ -63,22 +55,31 @@ body{background:var(--ink);color:var(--ch)}
 .rail .soon{position:absolute;left:10px;top:10px;background:var(--ink);color:var(--ch);font-size:12px;font-weight:800;padding:3px 8px;border-radius:4px}
 .rail .show h3{font:900 22px/1 'Archivo',sans-serif;font-stretch:125%;text-transform:uppercase;margin-top:14px}
 .rail .show p{margin:6px 0 0;font-size:19px;line-height:1.25;color:var(--co)}
+.score{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,5vw,72px);align-items:center}
+.score h2{font-size:clamp(44px,7vw,104px)}
+.score .lede{font-size:clamp(22px,2.4vw,30px);line-height:1.2;color:var(--co);margin:18px 0 26px;max-width:30ch}
+.score .cta{background:var(--ch);color:var(--ink)}
+.parts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.parts div{background:rgba(243,240,231,.08);border-top:4px solid var(--co);padding:12px 8px;overflow:hidden;min-height:84px;display:flex;flex-direction:column;justify-content:space-between}
+.parts div:nth-child(odd){border-top-color:var(--ol)}
+.parts b{font:900 clamp(12px,1vw,14px)/1.05 'Archivo',sans-serif;text-transform:uppercase}
+.parts span{font-size:13px;font-weight:800;color:var(--co)}
+.parts .sum{grid-column:1/-1;background:var(--ol);border:0;flex-direction:row;align-items:baseline;justify-content:space-between;min-height:0;padding:14px 16px}
+.parts .sum b{font-size:clamp(28px,3.4vw,44px);text-transform:none}
+@media(max-width:860px){.score{grid-template-columns:1fr}}
+@media(max-width:1200px){.parts{grid-template-columns:1fr 1fr}.parts div{min-height:0;flex-direction:row;align-items:baseline;justify-content:space-between}}
 .sheet{border-top:2px solid var(--ch)}
-.row{display:grid;grid-template-columns:150px minmax(0,1.2fr) minmax(0,1.4fr) minmax(0,1fr) 90px;gap:clamp(14px,2.4vw,32px);align-items:center;padding:18px 0;border-bottom:1px solid rgba(243,240,231,.25)}
-.row .thumb{aspect-ratio:3/2;border-radius:4px}
+.row{display:grid;grid-template-columns:150px minmax(0,1.2fr) minmax(0,1.6fr) auto;gap:clamp(14px,2.4vw,32px);align-items:center;padding:18px 0;border-bottom:1px solid rgba(243,240,231,.25)}
+.row .thumb{aspect-ratio:16/9;border-radius:4px}
 .row h3{font-size:clamp(18px,1.7vw,24px)}
 .row p{margin:0;font-size:clamp(20px,1.8vw,24px);line-height:1.2;color:var(--co)}
-.row ul{list-style:none;margin:0;padding:0;font-size:14px;font-weight:700;display:grid;gap:2px}
-.row .score{text-align:right;font-size:52px}
 a.row:hover h3{text-decoration:underline;text-decoration-color:var(--ol);text-decoration-thickness:4px;text-underline-offset:6px}
-.row.how{grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);padding:22px 0}
-.row.how h3{font-size:clamp(24px,2.6vw,36px)}
-@media(max-width:900px){.row{grid-template-columns:120px minmax(0,1fr) 70px}.row p{grid-column:2/4;grid-row:2}.row ul{display:none}.row .thumb{grid-row:1/3}}
-@media(max-width:900px){.row.how{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.row.how p{grid-column:auto;grid-row:auto}}
-@media(max-width:520px){.row{grid-template-columns:92px minmax(0,1fr) 56px}.row .score{font-size:40px}.row.how{grid-template-columns:1fr;gap:6px}}
-.total{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:22px 0 0}
-.total p{margin:0;font-size:clamp(20px,2vw,26px);color:var(--co);max-width:36ch;line-height:1.25}
-.total .score{color:var(--ch)}
+@media(max-width:760px){.row{grid-template-columns:96px minmax(0,1fr) auto}.row p{grid-column:2/3;grid-row:2}.row .thumb{grid-row:1/3}}
+.next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.next div{border-top:4px solid var(--ol);padding-top:12px}
+.next .w{font-size:13px;font-weight:800;color:var(--co)}
+.next h3{margin:6px 0 0;font-size:clamp(18px,1.8vw,22px)}
+@media(max-width:760px){.next{grid-template-columns:1fr}}
 .mg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
 .mg .cv{position:relative;aspect-ratio:2/3;width:100%;max-width:400px;justify-self:center;border-radius:4px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(243,240,231,.1);transform:rotate(3deg)}
 .mg .cv img{width:100%;height:100%;object-fit:cover}
@@ -94,53 +95,56 @@ a.row:hover h3{text-decoration:underline;text-decoration-color:var(--ol);text-de
 .nlb h2{font-size:clamp(36px,6vw,84px)}
 .nlb p.sf{font-size:clamp(22px,2.4vw,30px);margin:14px 0 0;max-width:30ch;line-height:1.2}
 .nlb .cta{background:var(--ink);color:var(--ch)}
-.nlb .err{display:none;margin-top:14px;font-weight:700}
-.nlb.fail .err{display:block}
-.hp{position:absolute;left:-9999px}
-.ft .ss{--b:var(--co)}
-.ft a:hover{text-decoration:underline}
 </style>
 </head>
-<body>
-<header class="hd"><div class="wrap">
-  <a class="brand" href="/" aria-label="Missing Shift home"><span class="ss" style="--s:40px" aria-hidden="true"><span class="t">S</span><span class="b">S</span></span><span class="x wm">Missing<br>Shift</span></a>
-  <nav class="nav"><a href="#films">Films</a><a href="#reviews">Reviews</a><a href="#magazine">Magazine</a><a href="#newsletter">Newsletter</a></nav>
-  <a class="cta" href="#newsletter">Subscribe</a>
-</div></header>
+<body data-page="home">
+<header class="hd overlay" id="hd"></header>
 
 <main>
 <section class="hero"><img src="img/lotus25.jpg" alt="A green historic Formula 1 car at speed on a race track" fetchpriority="high">
   <div class="wrap">
     <div class="meta"><span class="tag" id="htag">Coming soon on YouTube</span><span>Films, reviews and a magazine</span></div>
     <h1 class="x shift">Driven. Filmed. Printed.</h1>
-    <p class="lede sf">Car films on YouTube, honest reviews, and a magazine you can hold. The first film drops soon.</p>
-    <div class="act"><a class="cta p" id="yt" href="https://www.youtube.com/@themissingshift?sub_confirmation=1"><span class="play" id="hp"></span>Subscribe on YouTube</a><a class="cta s" href="#newsletter">Get The Gearbox</a></div>
+    <p class="lede sf">Car films on YouTube, honest reviews scored out of 100, and a magazine you can hold. The first film drops soon.</p>
+    <div class="act"><a class="cta p" href="https://www.youtube.com/@themissingshift?sub_confirmation=1"><span class="play" id="hp"></span>Subscribe on YouTube</a><a class="cta s" href="newsletter.html">Get The Gearbox</a></div>
   </div>
 </section>
 
 <section class="sec wrap" id="films">
-  <div class="sh"><h2 class="x shift" id="fh">The shows</h2><a href="https://www.youtube.com/@themissingshift">Missing Shift on YouTube</a></div>
-  <p class="intro sf" id="fi">Five series, one channel. Here is what we are making.</p>
+  <div id="filmsbox"><div class="sh"><h2 class="x shift">Latest films</h2><a href="https://www.youtube.com/@themissingshift">Missing Shift on YouTube</a></div>
+  <div class="rail" id="frail"></div></div>
+  <div class="sh" id="showsh"><h2 class="x shift">The shows</h2></div>
+  <p class="intro sf">Five series, one channel. Here is what we are making.</p>
   <div class="rail" id="rail"></div>
 </section>
 
-<section class="sec wrap" id="reviews" style="padding-top:0">
-  <div class="sh"><h2 class="x shift" id="rh">How we score</h2></div>
-  <div class="sheet" id="sheet"></div>
-  <div class="total" id="total"><p class="sf">Five things, one number. Every car we review gets a single score out of 10, and we tell you exactly why.</p></div>
+<section class="sec wrap" style="padding-top:0">
+  <div class="score">
+    <div><h2 class="x shift">Shift Score</h2>
+    <p class="lede sf">Every car we review gets one number out of 100. Ten things, each marked out of 10, and we show you every mark.</p>
+    <a class="cta" href="shift-score.html">How it works and every score</a></div>
+    <div class="parts" id="parts"></div>
+  </div>
+</section>
+
+<section class="sec wrap" style="padding-top:0" id="reviews">
+  <div class="sh"><h2 class="x shift">Reviews</h2><a href="reviews.html">All reviews and what's coming</a></div>
+  <div id="rv"></div>
+  <div class="next" id="next"></div>
 </section>
 
 <section class="sec wrap" id="magazine"><div class="mg">
   <div><p class="sf" style="margin:0 0 8px;font-size:22px;color:var(--ch)">Issue 01</p><h2 class="x shift">Read it on paper</h2>
-  <p class="sf">Long reads, big photographs, printed on thick paper. Made for the coffee table and the glovebox. Join The Gearbox to hear first when Issue 01 ships.</p>
-  <a class="cta" href="#newsletter">Hear about Issue 01 first</a></div>
+  <p class="sf">Long reads, big photographs, printed on thick paper. Made for the coffee table and the glovebox.</p>
+  <a class="cta" href="magazine.html">See the magazine</a></div>
   <div class="cv"><img src="img/cover_mountain.jpg" alt="Cover of Missing Shift magazine, a car on a mountain road" loading="lazy"><div class="mast"><span class="x">Missing<br>Shift</span><div class="sf">Issue 01</div></div></div>
 </div></section>
 
 <section class="nlb sec nl" id="newsletter"><div class="wrap">
   <h2 class="x shift">The Gearbox</h2>
-  <p class="sf">One email every Sunday. New films, new reviews, nothing else.</p>
-  <form name="newsletter" method="POST" action="/api/newsletter">
+  <p class="sf">One email every Sunday. New films, new Shift Scores, nothing else.</p>
+  <form class="signup" name="newsletter" method="POST" action="/api/newsletter">
+    <input type="hidden" name="source" value="home">
     <p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
     <input type="email" name="email" required placeholder="Your email address" aria-label="Email address" autocomplete="email">
     <button class="cta" type="submit">Sign me up</button>
@@ -149,53 +153,33 @@ a.row:hover h3{text-decoration:underline;text-decoration-color:var(--ol);text-de
   <div class="err">That didn't go through. Try again, or write to contact@themissingshift.com.</div>
 </div></section>
 </main>
-
-<footer class="ft"><div class="wrap"><div class="grid">
-  <div><a class="brand" href="/"><span class="ss" style="--s:40px" aria-hidden="true"><span class="t">S</span><span class="b">S</span></span><span class="x wm">Missing<br>Shift</span></a>
-  <p style="max-width:34ch;margin:18px 0 0;opacity:.8">Films, reviews and a printed magazine about the cars worth driving and the roads worth driving them on.</p></div>
-  <div><h4>Watch and read</h4><ul><li><a href="#films">Films</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#magazine">Magazine</a></li><li><a href="#newsletter">Newsletter</a></li></ul></div>
-  <div><h4>Follow</h4><ul><li><a href="https://www.youtube.com/@themissingshift">YouTube @themissingshift</a></li><li><a href="https://www.instagram.com/missingshift">Instagram @missingshift</a></li><li><a href="https://www.tiktok.com/@missingshift">TikTok @missingshift</a></li></ul></div>
-  <div><h4>Contact</h4><ul><li><a href="mailto:contact@themissingshift.com">contact@themissingshift.com</a></li><li><a href="mailto:contact@themissingshift.com?subject=Advertising">Advertise with us</a></li><li><a href="mailto:contact@themissingshift.com?subject=A%20car%20for%20Missing%20Shift">Send us a car</a></li></ul></div>
-</div><div class="legal"><span>© <span id="yr">2026</span> Missing Shift. Published by Luciani Global Limited.</span><span>themissingshift.com</span></div></div></footer>
+<footer class="ft" id="ft"></footer>
 
 <script src="content.js"></script>
+<script>if(location.protocol==='file:')document.write('<script src="preview.js"><\/script>')</script>
+<script src="site.js"></script>
 <script>
 {
-const M=window.MS||{films:[],reviews:[],shows:[],scoring:[]};
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const play='<svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" fill="currentColor"/></svg>';
-const shift=el=>{const t=esc(el.textContent);el.innerHTML='<span class="t">'+t+'</span><span class="b" aria-hidden="true">'+t+'</span>'};
-document.getElementById('hp').innerHTML=play;
-document.getElementById('yr').textContent=new Date().getFullYear();
-const rail=document.getElementById('rail');
+const M=window.MS, E=msEsc, C=M.scoring;
+document.getElementById('hp').innerHTML=msPlay;
 if(M.films.length){
-  document.getElementById('fh').textContent='Latest films';
-  document.getElementById('fi').remove();
   document.getElementById('htag').textContent='Now on YouTube';
-  rail.innerHTML=M.films.map(f=>`<a href="${esc(f.url)}"><div class="thumb"><img src="${esc(f.img)}" alt="" loading="lazy"><span class="play">${play}</span><span class="dur">${esc(f.length)}</span></div><h3>${esc(f.title)}</h3><div class="k">${esc(f.show)}  ·  ${esc(f.car)}</div></a>`).join('');
-}else{
-  rail.innerHTML=M.shows.map(s=>`<div class="show"><div class="thumb"><img src="${esc(s.img)}" alt="" loading="lazy"><span class="soon">First episode soon</span></div><h3>${esc(s.name)}</h3><p class="sf">${esc(s.line)}</p></div>`).join('');
-}
-const sheet=document.getElementById('sheet');
+  document.getElementById('frail').innerHTML=M.films.map(f=>`<a href="${E(f.url)}"${f.vertical?' class="v"':''}><div class="thumb"><img src="${E(f.img)}" alt="" loading="lazy"><span class="play">${msPlay}</span>${f.length?`<span class="dur">${E(f.length)}</span>`:''}</div><h3>${E(f.title)}</h3><div class="k">${E(f.show)}  ·  ${E(f.car)}</div></a>`).join('');
+  document.getElementById('showsh').style.marginTop='clamp(48px,6vw,80px)';
+}else{document.getElementById('filmsbox').remove()}
+document.getElementById('rail').innerHTML=M.shows.map(s=>`<div class="show"><div class="thumb"><img src="${E(s.img)}" alt="" loading="lazy"><span class="soon">First episode soon</span></div><h3>${E(s.name)}</h3><p class="sf">${E(s.line)}</p></div>`).join('');
+document.getElementById('parts').innerHTML=C.map(c=>`<div><b>${E(c.k)}</b><span>10</span></div>`).join('')+'<div class="sum"><span>Shift Score</span><b>100</b></div>';
+const rv=document.getElementById('rv');
 if(M.reviews.length){
-  document.getElementById('rh').textContent='Reviews';
-  document.getElementById('total').remove();
-  sheet.innerHTML=M.reviews.map(r=>`<a class="row" href="${esc(r.url||'#')}"><div class="thumb"><img src="${esc(r.img)}" alt="" loading="lazy"></div><h3 class="x">${esc(r.car)}</h3><p class="sf">${esc(r.verdict)}</p><ul>${(r.spec||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ul><div class="score">${esc(r.score)}</div></a>`).join('');
+  rv.className='sheet';
+  rv.innerHTML=M.reviews.slice(0,3).map(r=>{const t=msTotal(r);return `<a class="row" href="review.html#${E(r.slug)}"><div class="thumb"><img src="${E(r.img)}" alt="" loading="lazy"></div><h3 class="x">${E(r.car)}${msTag(r)}</h3><p class="sf">${E(r.verdict)}</p><span class="badge" style="--d:70px"><span><b>${t}</b><small>SHIFT</small></span></span></a>`}).join('');
 }else{
-  sheet.innerHTML=M.scoring.map(s=>`<div class="row how"><h3 class="x">${esc(s.k)}</h3><p class="sf">${esc(s.d)}</p></div>`).join('');
+  rv.innerHTML='<div class="empty"><p class="sf">Our first reviews are being filmed now. Each one lands here with its full Shift Score.</p><a class="cta" href="newsletter.html">Tell me when they land</a></div>';
 }
-document.querySelectorAll('.shift').forEach(shift);
-const nl=document.querySelector('.nl'),form=nl.querySelector('form');
-form.addEventListener('submit',async e=>{
-  e.preventDefault();nl.classList.remove('fail');
-  const btn=form.querySelector('button');btn.disabled=true;
-  try{
-    const r=await fetch('/api/newsletter',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()});
-    if(!r.ok)throw new Error(r.status);
-    nl.classList.add('done');
-  }catch(err){nl.classList.add('fail')}
-  btn.disabled=false;
-});
+if(M.upcoming.length){
+  document.getElementById('next').innerHTML=M.upcoming.slice(0,3).map(u=>`<div><span class="w">Coming ${E(u.when)}</span><h3 class="x">${E(u.car)}</h3></div>`).join('');
+}
+msApplyShift();
 }
 </script>
 </body>

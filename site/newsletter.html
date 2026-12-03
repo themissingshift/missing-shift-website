@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Gearbox newsletter | Missing Shift</title>
+<meta name="description" content="The Gearbox: the Missing Shift newsletter. One email every Sunday with new films, new Shift Scores and first word on the magazine.">
+<link rel="canonical" href="https://themissingshift.com/newsletter.html">
+<meta property="og:title" content="The Gearbox | Missing Shift">
+<meta property="og:description" content="One email every Sunday. New films, new reviews, nothing else.">
+<meta property="og:image" content="https://themissingshift.com/og.jpg">
+<meta name="theme-color" content="#151515">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="pages.css">
+<style>
+/* VOICE: a short, confident invitation, nothing to scroll past
+   IDEA: a gearbox gate, four slots, one for each thing in the email
+   PICTURE: the olive sign up band with the four contents laid out like a shift pattern
+   COLOUR and TYPE: olive owns the top, ink below, chalk type
+   LAYOUT: big title and form first, then what is inside, then the promise */
+.top{background:var(--ol);padding:clamp(56px,9vw,120px) 0 clamp(44px,6vw,80px)}
+.top .shift{--sb:var(--ink)}
+.top h1{font-size:clamp(52px,10vw,150px)}
+.top .lede{font-size:clamp(22px,2.6vw,32px);line-height:1.2;margin:18px 0 0;max-width:30ch}
+.top .cta{background:var(--ink);color:var(--ch)}
+.top .nl input{border-color:var(--ch)}
+.gate{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ch);position:relative}
+.gate div{padding:26px 22px 26px 0;border-right:1px solid rgba(243,240,231,.2)}
+.gate div+div{padding-left:22px}
+.gate div:last-child{border-right:0}
+.gate .n{font:900 54px/1 'Archivo',sans-serif;font-stretch:125%;color:var(--co)}
+.gate h3{margin:14px 0 8px;font-size:clamp(20px,2vw,26px);font-weight:900;font-stretch:125%;text-transform:uppercase;line-height:1}
+.gate p{margin:0;font-size:clamp(19px,1.8vw,23px);line-height:1.25;color:var(--co)}
+@media(max-width:860px){.gate{grid-template-columns:1fr 1fr}.gate div{border-right:0;border-bottom:1px solid rgba(243,240,231,.2)}.gate div:nth-child(odd){padding-left:0}}
+@media(max-width:480px){.gate{grid-template-columns:1fr}.gate div,.gate div+div{padding-left:0}}
+.promise{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.promise div{border-top:4px solid var(--ol);padding-top:14px}
+.promise h3{margin:0 0 6px;font-size:18px;font-weight:800}
+.promise p{margin:0;font-size:19px;line-height:1.25;color:var(--co)}
+@media(max-width:760px){.promise{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="gearbox">
+<header class="hd" id="hd"></header>
+<main>
+<section class="top nl"><div class="wrap">
+  <h1 class="x shift">The Gearbox</h1>
+  <p class="lede sf">The Missing Shift newsletter. One email every Sunday. New films, new Shift Scores, nothing else.</p>
+  <form class="signup" method="POST" action="/api/newsletter">
+    <input type="hidden" name="source" value="gearbox">
+    <p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+    <input type="email" name="email" required placeholder="Your email address" aria-label="Email address" autocomplete="email">
+    <button class="cta" type="submit">Sign me up</button>
+  </form>
+  <div class="ok">You're in. See you on Sunday.</div>
+  <div class="err">That didn't go through. Try again, or write to contact@themissingshift.com.</div>
+</div></section>
+
+<section class="sec wrap">
+  <div class="sh"><h2 class="x shift">Every Sunday</h2></div>
+  <div class="gate">
+    <div><span class="n">1</span><h3>New films</h3><p class="sf">Everything we put on YouTube that week, in one place.</p></div>
+    <div><span class="n">2</span><h3>Shift Scores</h3><p class="sf">The latest scores, and the one mark that surprised us.</p></div>
+    <div><span class="n">3</span><h3>One story</h3><p class="sf">Something from the road that never made the edit.</p></div>
+    <div><span class="n">4</span><h3>First word</h3><p class="sf">New issues of the magazine, and what we are driving next.</p></div>
+  </div>
+</section>
+
+<section class="sec wrap" style="padding-top:0">
+  <div class="promise">
+    <div><h3>Once a week</h3><p class="sf">Sunday morning. No daily blasts.</p></div>
+    <div><h3>Your email stays here</h3><p class="sf">Never sold, never shared with anyone.</p></div>
+    <div><h3>Free</h3><p class="sf">The Gearbox is free. Just an email address.</p></div>
+  </div>
+</section>
+</main>
+<footer class="ft" id="ft"></footer>
+<script src="content.js"></script>
+<script src="site.js"></script>
+<script>msApplyShift()</script>
+</body>
+</html>

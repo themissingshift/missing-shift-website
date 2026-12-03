@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Shift Score | Missing Shift</title>
+<meta name="description" content="The Shift Score: every car Missing Shift reviews gets a score out of 100, built from ten marks out of 10. Here is every score and exactly how it works.">
+<link rel="canonical" href="https://themissingshift.com/shift-score.html">
+<meta property="og:title" content="The Shift Score | Missing Shift">
+<meta property="og:description" content="Ten things, each out of 10. One score out of 100.">
+<meta property="og:image" content="https://themissingshift.com/og.jpg">
+<meta name="theme-color" content="#151515">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="pages.css">
+<style>
+/* VOICE: a race timing screen, cold numbers and a clear order
+   IDEA: the Shift Score as a 100 point gauge built from ten blocks of ten
+   PICTURE: the ten part bar, then the leaderboard of every scored car
+   COLOUR and TYPE: ink ground, chalk numbers, concrete bars, olive for the score itself
+   LAYOUT: hero with the gauge, leaderboard with sorting, the five bands, the ten categories */
+.gauge{margin-top:clamp(32px,5vw,56px)}
+.gauge .row{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.gauge .seg{background:rgba(243,240,231,.08);border-top:4px solid var(--co);padding:12px 8px 14px;overflow:hidden;min-height:96px;display:flex;flex-direction:column;justify-content:space-between}
+.gauge .seg:nth-child(odd){border-top-color:var(--ol)}
+.gauge .seg b{font:900 clamp(10px,.82vw,12px)/1.05 'Archivo',sans-serif;text-transform:uppercase}
+@media(max-width:1100px){.gauge .seg b{font-size:13px}}
+.gauge .seg span{font-size:13px;font-weight:800;color:var(--co)}
+.gauge .total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px;font-weight:800;color:var(--co);flex-wrap:wrap}
+.gauge .total b{font:900 clamp(40px,6vw,80px)/.9 'Archivo',sans-serif;font-stretch:125%;color:var(--ch)}
+@media(max-width:1100px){.gauge .row{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:560px){.gauge .row{grid-template-columns:1fr 1fr}.gauge .seg{min-height:0;flex-direction:row;align-items:baseline;justify-content:space-between}}
+.sorts{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:18px;scrollbar-width:thin}
+.sorts button{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(243,240,231,.35);background:transparent;color:var(--ch);font:700 14px 'Archivo',sans-serif;cursor:pointer}
+.sorts button[aria-pressed=true]{background:var(--ch);color:var(--ink);border-color:var(--ch)}
+.board{border-top:2px solid var(--ch)}
+.lr{border-bottom:1px solid rgba(243,240,231,.2)}
+.lr summary{list-style:none;display:grid;grid-template-columns:56px 128px minmax(0,1fr) auto auto;gap:clamp(12px,2vw,28px);align-items:center;padding:16px 0;cursor:pointer}
+.lr summary::-webkit-details-marker{display:none}
+.lr .rk{font:900 32px/1 'Archivo',sans-serif;font-stretch:125%;color:var(--co)}
+.lr .thumb{aspect-ratio:16/9;border-radius:4px}
+.lr h3{font-size:clamp(17px,1.6vw,22px)}
+.lr p{margin:6px 0 0;font-size:19px;line-height:1.2;color:var(--co)}
+.lr .band{font-size:13px;font-weight:800;color:var(--co);margin-top:6px}
+.lr .open{padding:4px 0 26px 184px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px}
+.lr .open .meta{font-size:15px;line-height:1.6;color:var(--co)}
+.lr[open] summary h3{text-decoration:underline;text-decoration-color:var(--ol);text-decoration-thickness:3px;text-underline-offset:6px}
+.lr .hint{font-size:13px;font-weight:700;color:var(--co);white-space:nowrap}
+@media(max-width:900px){.lr summary{grid-template-columns:40px 96px minmax(0,1fr) auto}.lr .spark{display:none}.lr .open{padding-left:0;grid-template-columns:1fr}}
+@media(max-width:520px){.lr summary{grid-template-columns:28px minmax(0,1fr) auto}.lr .thumb{display:none}.lr .rk{font-size:22px}.lr p{font-size:17px}}
+.bands{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.bd{border-top:4px solid var(--ol);padding-top:14px}
+.bd .r{font:900 clamp(22px,2.4vw,32px)/1 'Archivo',sans-serif;font-stretch:125%}
+.bd h3{margin:10px 0 6px;font-size:18px;font-weight:800}
+.bd p{margin:0;font-size:19px;line-height:1.25;color:var(--co)}
+@media(max-width:900px){.bands{grid-template-columns:1fr 1fr}}
+.cats{border-top:2px solid var(--ch)}
+.cat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr) auto;gap:24px;align-items:baseline;padding:20px 0;border-bottom:1px solid rgba(243,240,231,.2)}
+.cat h3{font-size:clamp(22px,2.4vw,32px)}
+.cat p{margin:0;font-size:clamp(20px,1.9vw,24px);line-height:1.25;color:var(--co)}
+.cat .of{font-weight:800;color:var(--co);white-space:nowrap}
+@media(max-width:600px){.cat{grid-template-columns:1fr auto;gap:6px}.cat p{grid-column:1/-1}}
+</style>
+</head>
+<body data-page="score">
+<header class="hd" id="hd"></header>
+<main>
+<section class="ph"><div class="wrap">
+  <p class="kick"><span class="tag">How we judge</span><span>One number out of 100</span></p>
+  <h1 class="x shift">Shift Score</h1>
+  <p class="lede sf">Ten things, each marked out of 10, added up into one score out of 100. No secret weighting, no paid stars. Every mark is explained in the review.</p>
+  <div class="gauge" aria-label="The ten parts of the Shift Score"><div class="row" id="gauge"></div>
+    <div class="total"><span>Ten parts, ten points each</span><span><b>100</b> points</span></div></div>
+</div></section>
+
+<section class="sec wrap" id="board">
+  <div class="sh"><h2 class="x shift">Every score</h2></div>
+  <div class="sorts" id="sorts" role="group" aria-label="Sort by"></div>
+  <div class="board" id="list"></div>
+</section>
+
+<section class="sec wrap" style="padding-top:0">
+  <div class="sh"><h2 class="x shift">What the number means</h2></div>
+  <div class="bands" id="bands"></div>
+</section>
+
+<section class="sec wrap" style="padding-top:0" id="parts">
+  <div class="sh"><h2 class="x shift">The ten parts</h2></div>
+  <div class="cats" id="cats"></div>
+</section>
+</main>
+<footer class="ft" id="ft"></footer>
+<script src="content.js"></script>
+<script>if(location.protocol==='file:')document.write('<script src="preview.js"><\/script>')</script>
+<script src="site.js"></script>
+<script>
+{
+const M=window.MS, E=msEsc, C=M.scoring;
+document.getElementById('gauge').innerHTML=C.map(c=>`<div class="seg"><b>${E(c.k)}</b><span>10</span></div>`).join('');
+const bands=M.bands.map((b,i)=>{const hi=i?M.bands[i-1].min-1:100;return {...b,range:b.min===0?'Under '+M.bands[i-1].min:b.min+(hi===100?' to 100':' to '+hi)}});
+document.getElementById('bands').innerHTML=bands.map(b=>`<div class="bd"><div class="r">${E(b.range)}</div><h3>${E(b.name)}</h3><p class="sf">${E(b.d)}</p></div>`).join('');
+document.getElementById('cats').innerHTML=C.map(c=>`<div class="cat"><h3 class="x">${E(c.k)}</h3><p class="sf">${E(c.d)}</p><span class="of">out of 10</span></div>`).join('');
+const R=M.reviews.map(r=>({...r,total:msTotal(r)}));
+const list=document.getElementById('list'), sorts=document.getElementById('sorts');
+let key='Shift Score';
+function render(){
+  if(!R.length){list.innerHTML='<div class="empty" style="margin-top:20px"><p class="sf">The first Shift Scores arrive with our first reviews. Every car we test will land on this board, ranked.</p><a class="cta" href="newsletter.html">Hear about them first</a></div>';sorts.hidden=true;return}
+  const val=r=>key==='Shift Score'?r.total:+(r.scores[key]||0);
+  const rows=[...R].sort((a,b)=>val(b)-val(a)||b.total-a.total);
+  list.innerHTML=rows.map((r,i)=>{const band=msBand(r.total);
+    return `<details class="lr"><summary><span class="rk">${i+1}</span><div class="thumb"><img src="${E(r.img)}" alt="" loading="lazy"></div>
+    <div><h3 class="x">${E(r.car)}${msTag(r)}</h3><p class="sf">${E(r.verdict)}</p><div class="band">${E(band.name)}${key!=='Shift Score'?'  ·  '+E(key)+' '+val(r)+' out of 10':''}</div></div>
+    <div class="spark" aria-hidden="true">${C.map(c=>`<i style="height:${(r.scores[c.k]||0)*10}%"></i>`).join('')}</div>
+    <span class="badge" style="--d:76px"><span><b>${r.total}</b><small>SHIFT</small></span></span></summary>
+    <div class="open"><div class="bars">${C.map(c=>`<div class="bar"><span>${E(c.k)}</span><span class="tr"><i style="width:${(r.scores[c.k]||0)*10}%"></i></span><span class="v">${r.scores[c.k]||0}</span></div>`).join('')}</div>
+    <div class="meta">${(r.spec||[]).map(E).join('<br>')}<p style="margin:16px 0 0"><a class="cta" style="background:var(--ch);color:var(--ink)" href="review.html#${E(r.slug)}">Read the full review</a></p></div></div></details>`}).join('');
+}
+sorts.innerHTML=['Shift Score',...C.map(c=>c.k)].map(k=>`<button type="button" data-k="${E(k)}" aria-pressed="${k===key}">${E(k)}</button>`).join('');
+sorts.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;key=b.dataset.k;sorts.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+render();
+msApplyShift();
+}
+</script>
+</body>
+</html>

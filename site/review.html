@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review | Missing Shift</title>
+<meta name="description" content="A Missing Shift review: the Shift Score, the film, every mark explained, the S Factor and the full story.">
+<meta property="og:image" content="https://themissingshift.com/og.jpg">
+<meta name="theme-color" content="#151515">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="pages.css">
+<style>
+/* VOICE: a road test you can trust, the verdict first and every mark shown
+   IDEA: a race result board, the number first, then the evidence
+   PICTURE: the car full width behind its Shift Score, then the film
+   COLOUR and TYPE: ink ground, chalk type, olive score and S Factor band
+   LAYOUT: score, video, the ten marks, S Factor, article, more reviews */
+.rh{position:relative;overflow:hidden;max-width:1920px;margin-inline:auto}
+.rh>img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.rh::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(21,21,21,.95) 0,rgba(21,21,21,.6) 32%,rgba(21,21,21,0) 62%)}
+.rh .wrap{position:absolute;left:0;right:0;bottom:0;z-index:2;width:100%;padding-block:24px clamp(28px,4vw,56px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,64px);align-items:end}
+.rh .kick{font-weight:800;font-size:14px;margin:0 0 14px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.rh .kick a{background:var(--ol);padding:4px 10px;border-radius:4px}
+.rh h1{font-size:clamp(30px,5.6vw,92px);max-width:16ch}
+.rh .verdict{font-size:clamp(22px,2.6vw,32px);line-height:1.2;max-width:30ch;margin:18px 0 0}
+.big{display:grid;justify-items:center;gap:10px;text-align:center}
+.big .badge{--d:clamp(150px,16vw,210px)}
+.big .badge small{font-size:13px}
+.big .bandname{font:900 clamp(18px,1.8vw,24px)/1 'Archivo',sans-serif;font-stretch:125%;text-transform:uppercase}
+.big .of{font-size:14px;font-weight:700;color:var(--co)}
+@media(max-width:900px){.rh::after{display:none}.rh .wrap{position:static;padding-top:28px}}
+@media(max-width:760px){.rh .wrap{grid-template-columns:1fr}.big{justify-items:start;grid-template-columns:auto 1fr;text-align:left;align-items:center}.big .badge{--d:120px;grid-row:1/3}}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-block:14px;border-bottom:1px solid rgba(243,240,231,.14);position:sticky;top:68px;z-index:20;background:rgba(21,21,21,.95);scrollbar-width:none}
+.tabs a{flex:none;font-weight:800;font-size:14px;padding:8px 14px;border-radius:999px;border:1.5px solid rgba(243,240,231,.3)}
+.tabs a:hover{background:var(--ch);color:var(--ink)}
+@media(max-width:760px){.tabs{top:58px}}
+.video{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000}
+.video.vert{aspect-ratio:9/16;max-width:min(420px,100%);margin-inline:auto}
+.video img{width:100%;height:100%;object-fit:cover;opacity:.75}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video button,.video .soon{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:14px;background:transparent;border:0;color:var(--ch);cursor:pointer;font:800 18px 'Archivo',sans-serif}
+.video .play{--p:clamp(72px,9vw,110px);background:var(--ol);color:var(--ch)}
+.video .soon{cursor:default;background:rgba(21,21,21,.45)}
+.marks{border-top:2px solid var(--ch)}
+.mk{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) 3.2em minmax(0,2.2fr);gap:clamp(12px,2vw,28px);align-items:center;padding:18px 0;border-bottom:1px solid rgba(243,240,231,.2)}
+.mk h3{font-size:clamp(17px,1.7vw,22px)}
+.mk .tr{height:12px;border-radius:6px;background:rgba(243,240,231,.12);overflow:hidden}
+.mk .tr i{display:block;height:100%;background:var(--co);border-radius:6px}
+.mk.sf .tr i{background:var(--ol)}
+.mk .v{font:900 26px/1 'Archivo',sans-serif;font-stretch:125%;text-align:right}
+.mk p{margin:0;font-size:clamp(19px,1.8vw,23px);line-height:1.25;color:var(--co)}
+.mk .total{grid-column:1/3;font-weight:800}
+@media(max-width:760px){.mk{grid-template-columns:minmax(0,1fr) auto;gap:8px 14px}.mk .tr{grid-column:1/-1;grid-row:2}.mk p{grid-column:1/-1}}
+.sfb{background:var(--ol)}
+.sfb .shift{--sb:var(--ink)}
+.sfb .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,64px);align-items:end}
+.sfb h2{font-size:clamp(48px,8vw,124px)}
+.sfb h3{margin:24px 0 0;font:900 clamp(22px,2.6vw,34px)/1.05 'Archivo',sans-serif;font-stretch:125%;text-transform:uppercase;max-width:22ch}
+.sfb p{margin:14px 0 0;font-size:clamp(22px,2.4vw,30px);line-height:1.25;max-width:40ch}
+.sfb .mark{font:900 clamp(80px,12vw,180px)/.8 'Archivo',sans-serif;font-stretch:125%;text-align:right}
+.sfb .mark small{display:block;font-size:16px;font-weight:800;margin-top:10px}
+.sfb .pic{grid-column:1/-1;margin-top:clamp(20px,3vw,36px);border-radius:8px;overflow:hidden}
+.sfb .pic img{width:100%;aspect-ratio:16/9;object-fit:cover}
+@media(max-width:760px){.sfb .in{grid-template-columns:1fr}.sfb .mark{text-align:left}}
+.art{display:grid;grid-template-columns:minmax(0,68ch) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.body{font-size:clamp(18px,1.4vw,20px);line-height:1.7}
+.body h2{font:900 clamp(24px,2.6vw,34px)/1.05 'Archivo',sans-serif;font-stretch:125%;text-transform:uppercase;margin:44px 0 14px}
+.body h2:first-child{margin-top:0}
+.body p{margin:0 0 20px}
+.body>p:first-of-type::first-letter{font:900 4.2em/.8 'Archivo',sans-serif;font-stretch:125%;float:left;margin:6px 12px 0 0;color:var(--co)}
+.specs{position:sticky;top:140px;border-top:4px solid var(--ol);padding-top:16px}
+.specs h3{margin:0 0 12px;font-size:15px;font-weight:800;color:var(--co)}
+.specs li{font:900 clamp(16px,1.5vw,20px)/1.15 'Archivo',sans-serif;font-stretch:125%;text-transform:uppercase;padding:10px 0;border-bottom:1px solid rgba(243,240,231,.18)}
+.specs ul{list-style:none;margin:0;padding:0}
+@media(max-width:900px){.art{grid-template-columns:1fr}.specs{position:static;order:-1}}
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.more a{display:block}
+.more .thumb{aspect-ratio:3/2;border-radius:6px}
+.more h3{margin:12px 0 4px;font-size:18px}
+.more span{font-size:14px;font-weight:800;color:var(--co)}
+@media(max-width:760px){.more{grid-template-columns:1fr}}
+.missing{padding:140px 0 100px}
+</style>
+</head>
+<body data-page="reviews">
+<header class="hd" id="hd"></header>
+<main id="main"></main>
+<footer class="ft" id="ft"></footer>
+<script src="content.js"></script>
+<script>if(location.protocol==='file:')document.write('<script src="preview.js"><\/script>')</script>
+<script src="site.js"></script>
+<script>
+{
+const M=window.MS, E=msEsc, C=M.scoring, main=document.getElementById('main');
+const ytId=u=>{const m=String(u||'').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:''};
+function render(){
+  const slug=decodeURIComponent(location.hash.slice(1));
+  const r=M.reviews.find(x=>x.slug===slug);
+  if(!r){
+    document.title='Review | Missing Shift';
+    main.innerHTML=`<section class="wrap missing"><h1 class="x shift" style="font-size:clamp(40px,7vw,96px)">Review not found</h1><p class="sf" style="font-size:26px;color:var(--co)">This review does not exist, or it has moved.</p><p style="margin-top:24px"><a class="cta" style="background:var(--ch);color:var(--ink)" href="reviews.html">See all reviews</a></p></section>`;
+    msApplyShift();return;
+  }
+  const t=msTotal(r), band=msBand(t), id=ytId(r.youtube), sf=r.sfactor||{}, notes=r.notes||{};
+  document.title=r.car+' review, Shift Score '+t+' | Missing Shift';
+  const others=M.reviews.filter(x=>x!==r).slice(0,3);
+  main.innerHTML=`
+  <section class="rh"><img src="${E(r.img)}" alt="${E(r.car)}">
+    <div class="wrap">
+      <div><p class="kick"><a href="reviews.html">Review</a><span>${E(r.date||'')}</span>${msTag(r)}</p>
+        <h1 class="x shift">${E(r.car)}</h1><p class="verdict sf">${E(r.verdict)}</p></div>
+      <div class="big"><span class="badge"><span><b>${t}</b><small>SHIFT SCORE</small></span></span><div class="bandname">${E(band.name)}</div><div class="of">out of 100</div></div>
+    </div>
+  </section>
+  <nav class="tabs wrap" aria-label="In this review"><a href="#${E(r.slug)}" data-go="film">The film</a><a href="#${E(r.slug)}" data-go="marks">The ten marks</a><a href="#${E(r.slug)}" data-go="sfactor">S Factor</a>${(r.article||[]).length?`<a href="#${E(r.slug)}" data-go="story">The story</a>`:''}</nav>
+  <section class="sec wrap" id="film">
+    <div class="sh"><h2 class="x shift">The film</h2>${id?`<a href="https://www.youtube.com/watch?v=${id}">Watch on YouTube</a>`:''}</div>
+    <div class="video${/\/shorts\//.test(r.youtube||"")?" vert":""}" id="vid"><img src="${E(r.poster||r.img)}" alt="">${id?`<button type="button" id="playv" aria-label="Play the film">${'<span class="play">'+msPlay+'</span>'}<span>Play the film</span></button>`:'<div class="soon"><span class="play" style="opacity:.6">'+msPlay+'</span><span>The film lands on YouTube soon</span></div>'}</div>
+  </section>
+  <section class="sec wrap" id="marks" style="padding-top:0">
+    <div class="sh"><h2 class="x shift">The ten marks</h2><a href="shift-score.html">How the Shift Score works</a></div>
+    <div class="marks">${C.map(c=>{const v=+(r.scores[c.k]||0);return `<div class="mk${c.k==='S Factor'?' sf':''}"><h3 class="x">${E(c.k)}</h3><span class="tr"><i style="width:${v*10}%"></i></span><span class="v">${v}</span><p class="sf">${E(notes[c.k]||'')}</p></div>`}).join('')}
+      <div class="mk"><span class="total">Shift Score</span><span class="v" style="grid-column:3">${t}</span><p class="sf">${E(band.name)}. ${E(band.d)}</p></div></div>
+  </section>
+  <section class="sfb sec" id="sfactor"><div class="wrap in">
+    <div><h2 class="x shift">S Factor</h2>${sf.title?`<h3>${E(sf.title)}</h3>`:''}${sf.text?`<p class="sf">${E(sf.text)}</p>`:''}</div>
+    <div class="mark">${+(r.scores['S Factor']||0)}<small>out of 10</small></div>
+    ${sf.img?`<div class="pic"><img src="${E(sf.img)}" alt="${E(sf.title||'S Factor')}" loading="lazy"></div>`:''}
+  </div></section>
+  ${(r.article||[]).length?`<section class="sec wrap" id="story"><div class="sh"><h2 class="x shift">The story</h2></div><div class="art"><div class="body">${r.article.map(p=>p.startsWith('## ')?`<h2>${E(p.slice(3))}</h2>`:`<p>${E(p)}</p>`).join('')}</div>
+    <aside class="specs"><h3>The car</h3><ul>${(r.spec||[]).map(s=>`<li>${E(s)}</li>`).join('')}</ul></aside></div></section>`:''}
+  ${others.length?`<section class="sec wrap" style="padding-top:0"><div class="sh"><h2 class="x shift">More reviews</h2><a href="reviews.html">All reviews</a></div><div class="more">${others.map(o=>`<a href="review.html#${E(o.slug)}"><div class="thumb"><img src="${E(o.img)}" alt="" loading="lazy"></div><h3 class="x">${E(o.car)}</h3><span>Shift Score ${msTotal(o)}</span></a>`).join('')}</div></section>`:''}`;
+  const pb=document.getElementById('playv');
+  if(pb)pb.addEventListener('click',()=>{document.getElementById('vid').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${E(r.car)} film" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`});
+  main.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById(a.dataset.go).scrollIntoView({behavior:'smooth'})}));
+  msApplyShift();
+  window.scrollTo(0,0);
+}
+render();
+addEventListener('hashchange',render);
+}
+</script>
+</body>
+</html>
