@@ -19,6 +19,7 @@
   window.msMark = mark;
   window.msPlay = '<svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" fill="currentColor"/></svg>';
   window.msSlug = function(k){ return String(k||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''); };
+  window.msPort = function(r){ return r && r.portrait ? ' port" style="--bg:url(\''+esc(r.img)+'\')' : ''; };
   window.msLc = function(s){ s = String(s||''); return /^[A-Z][A-Z]/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1); };
   window.msClass = function(r){ var k = r && r.segment; return (M.classes||[]).filter(function(c){ return c.k===k; })[0] || (k ? {k:k, p:k+'s', d:''} : null); };
   window.msTotal = function(r){ var t = 0; (M.scoring||[]).forEach(function(c){ t += +((r.scores||{})[c.k]) || 0; }); return t; };

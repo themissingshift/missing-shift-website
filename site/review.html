@@ -41,6 +41,8 @@
 .video{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000}
 .video.vert{aspect-ratio:9/16;max-width:min(420px,100%);margin-inline:auto}
 .video img{width:100%;height:100%;object-fit:cover;opacity:.75}
+.video.port::before{content:"";position:absolute;inset:-40px;background:var(--bg) center/cover;filter:blur(30px) brightness(.5)}
+.video.port img{position:relative;object-fit:contain;opacity:.9}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .video button,.video .soon{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:14px;background:transparent;border:0;color:var(--ch);cursor:pointer;font:800 18px 'Archivo',sans-serif}
 .video .play{--p:clamp(72px,9vw,110px);background:var(--ol);color:var(--ch)}
@@ -65,6 +67,20 @@
 .sfb .mark small{display:block;font-size:16px;font-weight:800;margin-top:10px}
 .sfb .pic{grid-column:1/-1;margin-top:clamp(20px,3vw,36px);border-radius:8px;overflow:hidden}
 .sfb .pic img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.sfb .in.port{grid-template-columns:minmax(0,1fr) auto minmax(240px,400px);align-items:center}
+.sfb .in.port .pic{grid-column:3;grid-row:1;margin-top:0}
+.sfb .in.port .pic img{aspect-ratio:auto;height:auto;display:block}
+@media(max-width:1000px){.sfb .in.port{grid-template-columns:minmax(0,1fr) auto}.sfb .in.port .pic{grid-column:1/-1;grid-row:auto;max-width:480px;margin-top:24px}}
+.rh.port::after{display:none}
+.rh.port::before{content:"";position:absolute;inset:-60px;background:var(--bg) center/cover;filter:blur(50px) brightness(.45);opacity:.55}
+.rh.port .wrap{position:relative;--pw:calc(min(84vh,880px)*.75);grid-template-columns:minmax(0,1fr) var(--pw);grid-template-areas:"t p" "b p";align-items:center;column-gap:clamp(28px,5vw,80px);row-gap:28px;padding-block:clamp(32px,4vw,64px)}
+.rh.port .wrap>div:first-child{grid-area:t;align-self:end}
+.rh.port .big{grid-area:b;align-self:start;justify-items:start;text-align:left;grid-template-columns:auto 1fr;align-items:center;column-gap:22px}
+.rh.port .big .badge{grid-row:1/3}
+.rh.port .heropic{grid-area:p;margin:0}
+.rh.port .heropic img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 40px 80px -30px rgba(0,0,0,.9)}
+@media(max-width:1100px){.rh.port .wrap{--pw:calc(min(64vh,620px)*.75)}}
+@media(max-width:760px){.rh.port .wrap{grid-template-columns:1fr;grid-template-areas:"t" "b" "p"}.rh.port .heropic img{width:100%}}
 @media(max-width:760px){.sfb .in{grid-template-columns:1fr}.sfb .mark{text-align:left}}
 .art{display:grid;grid-template-columns:minmax(0,68ch) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
 .body{font-size:clamp(18px,1.4vw,20px);line-height:1.7}
@@ -109,31 +125,32 @@ function render(){
   document.title=r.car+' review, Shift Score '+t+' | Missing Shift';
   const others=M.reviews.filter(x=>x!==r).slice(0,3);
   main.innerHTML=`
-  <section class="rh"><img src="${E(r.img)}" alt="${E(r.car)}">
+  <section class="rh${r.portrait?' port':''}"${r.portrait?` style="--bg:url('${E(r.img)}')"`:''}>${r.portrait?'':`<img src="${E(r.img)}" alt="${E(r.car)}">`}
     <div class="wrap">
       <div><p class="kick"><a href="reviews.html">Review</a><span>${E(r.date||'')}</span>${msTag(r)}</p>
         <h1 class="x shift">${E(r.car)}</h1><p class="verdict sf">${E(r.verdict)}</p></div>
       <div class="big"><span class="badge"><span><b>${t}</b><small>SHIFT SCORE</small></span></span><div class="bandname">${E(band.name)}</div><div class="of">out of 100${r.segment?'  ·  <a href="shift-score.html?c='+msSlug(r.segment)+'#board">'+E(r.segment)+'</a>':''}</div></div>
+      ${r.portrait?`<figure class="heropic"><img src="${E(r.img)}" alt="${E(r.car)}"></figure>`:''}
     </div>
   </section>
   <nav class="tabs wrap" aria-label="In this review"><a href="#${E(r.slug)}" data-go="film">The film</a><a href="#${E(r.slug)}" data-go="marks">The ten marks</a><a href="#${E(r.slug)}" data-go="sfactor">S Factor</a>${(r.article||[]).length?`<a href="#${E(r.slug)}" data-go="story">The story</a>`:''}</nav>
   <section class="sec wrap" id="film">
     <div class="sh"><h2 class="x shift">The film</h2>${id?`<a href="https://www.youtube.com/watch?v=${id}">Watch on YouTube</a>`:''}</div>
-    <div class="video${/\/shorts\//.test(r.youtube||"")?" vert":""}" id="vid"><img src="${E(r.poster||r.img)}" alt="">${id?`<button type="button" id="playv" aria-label="Play the film">${'<span class="play">'+msPlay+'</span>'}<span>Play the film</span></button>`:'<div class="soon"><span class="play" style="opacity:.6">'+msPlay+'</span><span>The film lands on YouTube soon</span></div>'}</div>
+    <div class="video${/\/shorts\//.test(r.youtube||"")?" vert":""}${!r.poster&&r.portrait?` port" style="--bg:url('${E(r.img)}')`:''}" id="vid"><img src="${E(r.poster||r.img)}" alt="">${id?`<button type="button" id="playv" aria-label="Play the film">${'<span class="play">'+msPlay+'</span>'}<span>Play the film</span></button>`:'<div class="soon"><span class="play" style="opacity:.6">'+msPlay+'</span><span>The film lands on YouTube soon</span></div>'}</div>
   </section>
   <section class="sec wrap" id="marks" style="padding-top:0">
     <div class="sh"><h2 class="x shift">The ten marks</h2><a href="shift-score.html">How the Shift Score works</a></div>
     <div class="marks">${C.map(c=>{const v=+(r.scores[c.k]||0);return `<div class="mk${c.k==='S Factor'?' sf':''}"><h3 class="x">${E(c.k)}</h3><span class="tr"><i style="width:${v*10}%"></i></span><span class="v">${v}</span><p class="sf">${E(notes[c.k]||'')}</p></div>`}).join('')}
       <div class="mk"><span class="total">Shift Score${r.segment?'<br><small style="font-weight:700;color:var(--co)">Against other <a href="shift-score.html?c='+msSlug(r.segment)+'#board" style="color:inherit">'+E(msLc(msClass(r).p))+'</a></small>':''}</span><span class="v" style="grid-column:3">${t}</span><p class="sf">${E(band.name)}. ${E(band.d)}</p></div></div>
   </section>
-  <section class="sfb sec" id="sfactor"><div class="wrap in">
+  <section class="sfb sec" id="sfactor"><div class="wrap in${sf.img&&sf.portrait?' port':''}">
     <div><h2 class="x shift">S Factor</h2>${sf.title?`<h3>${E(sf.title)}</h3>`:''}${sf.text?`<p class="sf">${E(sf.text)}</p>`:''}</div>
     <div class="mark">${+(r.scores['S Factor']||0)}<small>out of 10</small></div>
     ${sf.img?`<div class="pic"><img src="${E(sf.img)}" alt="${E(sf.title||'S Factor')}" loading="lazy"></div>`:''}
   </div></section>
   ${(r.article||[]).length?`<section class="sec wrap" id="story"><div class="sh"><h2 class="x shift">The story</h2></div><div class="art"><div class="body">${r.article.map(p=>p.startsWith('## ')?`<h2>${E(p.slice(3))}</h2>`:`<p>${E(p)}</p>`).join('')}</div>
     <aside class="specs"><h3>The car</h3><ul>${(r.spec||[]).map(s=>`<li>${E(s)}</li>`).join('')}</ul></aside></div></section>`:''}
-  ${others.length?`<section class="sec wrap" style="padding-top:0"><div class="sh"><h2 class="x shift">More reviews</h2><a href="reviews.html">All reviews</a></div><div class="more">${others.map(o=>`<a href="review.html#${E(o.slug)}"><div class="thumb"><img src="${E(o.img)}" alt="" loading="lazy"></div><h3 class="x">${E(o.car)}</h3><span>Shift Score ${msTotal(o)}</span></a>`).join('')}</div></section>`:''}`;
+  ${others.length?`<section class="sec wrap" style="padding-top:0"><div class="sh"><h2 class="x shift">More reviews</h2><a href="reviews.html">All reviews</a></div><div class="more">${others.map(o=>`<a href="review.html#${E(o.slug)}"><div class="thumb${msPort(o)}"><img src="${E(o.img)}" alt="" loading="lazy"></div><h3 class="x">${E(o.car)}</h3><span>Shift Score ${msTotal(o)}</span></a>`).join('')}</div></section>`:''}`;
   const pb=document.getElementById('playv');
   if(pb)pb.addEventListener('click',()=>{document.getElementById('vid').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${E(r.car)} film" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`});
   main.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById(a.dataset.go).scrollIntoView({behavior:'smooth'})}));

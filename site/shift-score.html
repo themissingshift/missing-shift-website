@@ -148,7 +148,7 @@ let cls=(new URLSearchParams(location.search).get('c'))||'all';
 if(cls!=='all'&&!CL.some(c=>c.s===cls))cls='all';
 const val=r=>key==='Shift Score'?r.total:+(r.scores[key]||0);
 function row(r,i){const band=msBand(r.total);
-    return `<details class="lr"><summary><span class="rk">${i+1}</span><div class="thumb"><img src="${E(r.img)}" alt="" loading="lazy"></div>
+    return `<details class="lr"><summary><span class="rk">${i+1}</span><div class="thumb${msPort(r)}"><img src="${E(r.img)}" alt="" loading="lazy"></div>
     <div><h3 class="x">${E(r.car)}${msTag(r)}</h3><p class="sf">${E(r.verdict)}</p><div class="band">${E(band.name)}${r.segment?'  ·  '+E(r.segment):''}${key!=='Shift Score'?'  ·  '+E(key)+' '+val(r)+' out of 10':''}</div></div>
     <div class="spark" aria-hidden="true">${C.map(c=>`<i style="height:${(r.scores[c.k]||0)*10}%"></i>`).join('')}</div>
     <span class="badge${String(r.total).length>2?' dec':''}" style="--d:76px"><span><b>${r.total}</b><small>SHIFT</small></span></span></summary>

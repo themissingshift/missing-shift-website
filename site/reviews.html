@@ -80,7 +80,7 @@ const rg=document.getElementById('rg');
 if(M.reviews.length){
   rg.className='rg';
   rg.innerHTML=M.reviews.map(r=>{const t=msTotal(r),b=msBand(t);
-  return `<a class="rc" href="review.html#${E(r.slug)}"><div class="ph2"><div class="thumb"><img src="${E(r.img)}" alt="${E(r.car)}" loading="lazy"></div><span class="badge${String(t).length>2?' dec':''}" style="--d:84px"><span><b>${t}</b><small>SHIFT</small></span></span></div>
+  return `<a class="rc" href="review.html#${E(r.slug)}"><div class="ph2"><div class="thumb${msPort(r)}"><img src="${E(r.img)}" alt="${E(r.car)}" loading="lazy"></div><span class="badge${String(t).length>2?' dec':''}" style="--d:84px"><span><b>${t}</b><small>SHIFT</small></span></span></div>
   <div class="in"><div class="date">${E(r.date||'')}${msTag(r)}</div><h3 class="x">${E(r.car)}</h3><p class="sf">${E(r.verdict)}</p><div class="spec">${(r.spec||[]).map(E).join('  ·  ')}</div>
   <div class="go"><span>${t} out of 100  ·  ${E(b.name)}${r.segment?'  ·  '+E(r.segment):''}</span><span class="textlink">Read the review</span></div></div></a>`}).join('');
 }else{

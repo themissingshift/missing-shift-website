@@ -172,7 +172,7 @@ document.getElementById('parts').innerHTML=C.map(c=>`<div><b>${E(c.k)}</b><span>
 const rv=document.getElementById('rv');
 if(M.reviews.length){
   rv.className='sheet';
-  rv.innerHTML=M.reviews.slice(0,3).map(r=>{const t=msTotal(r);return `<a class="row" href="review.html#${E(r.slug)}"><div class="thumb"><img src="${E(r.img)}" alt="" loading="lazy"></div><h3 class="x">${E(r.car)}${msTag(r)}</h3><p class="sf">${E(r.verdict)}</p><span class="badge${String(t).length>2?' dec':''}" style="--d:70px"><span><b>${t}</b><small>SHIFT</small></span></span></a>`}).join('');
+  rv.innerHTML=M.reviews.slice(0,3).map(r=>{const t=msTotal(r);return `<a class="row" href="review.html#${E(r.slug)}"><div class="thumb${msPort(r)}"><img src="${E(r.img)}" alt="" loading="lazy"></div><h3 class="x">${E(r.car)}${msTag(r)}</h3><p class="sf">${E(r.verdict)}</p><span class="badge${String(t).length>2?' dec':''}" style="--d:70px"><span><b>${t}</b><small>SHIFT</small></span></span></a>`}).join('');
 }else{
   rv.innerHTML='<div class="empty"><p class="sf">Our first reviews are being filmed now. Each one lands here with its full Shift Score.</p><a class="cta" href="newsletter.html">Tell me when they land</a></div>';
 }
