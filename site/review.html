@@ -10,8 +10,8 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="brand.css?v=20261209c">
-<link rel="stylesheet" href="pages.css?v=20261209c">
+<link rel="stylesheet" href="brand.css?v=20261209d">
+<link rel="stylesheet" href="pages.css?v=20261209d">
 <style>
 /* VOICE: a road test you can trust, the verdict first and every mark shown
    IDEA: a race result board, the number first, then the evidence
@@ -47,6 +47,10 @@
 .video button,.video .soon{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:14px;background:transparent;border:0;color:var(--ch);cursor:pointer;font:800 18px 'Archivo',sans-serif}
 .video .play{--p:clamp(72px,9vw,110px);background:var(--ol);color:var(--ch)}
 .video .soon{cursor:default;background:rgba(21,21,21,.45)}
+.vf{margin:0}
+.vids.many{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),400px));justify-content:center;gap:clamp(18px,3vw,36px)}
+.vids.many .video.vert{max-width:none}
+.vf figcaption{margin-top:12px;font-family:'Instrument Serif',serif;font-style:italic;font-size:20px;line-height:1.25;color:var(--co);text-align:center}
 .marks{border-top:2px solid var(--ch)}
 .mk{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) 3.2em minmax(0,2.2fr);gap:clamp(12px,2vw,28px);align-items:center;padding:18px 0;border-bottom:1px solid rgba(243,240,231,.2)}
 .mk h3{font-size:clamp(17px,1.7vw,22px)}
@@ -108,9 +112,9 @@
 <header class="hd" id="hd"></header>
 <main id="main"></main>
 <footer class="ft" id="ft"></footer>
-<script src="content.js?v=20261209c"></script>
+<script src="content.js?v=20261209d"></script>
 <script>if(location.protocol==='file:')document.write('<script src="preview.js"><\/script>')</script>
-<script src="site.js?v=20261209c"></script>
+<script src="site.js?v=20261209d"></script>
 <script>
 {
 const M=window.MS, E=msEsc, C=M.scoring, main=document.getElementById('main');
@@ -123,7 +127,8 @@ function render(){
     main.innerHTML=`<section class="wrap missing"><h1 class="x shift" style="font-size:clamp(40px,7vw,96px)">Review not found</h1><p class="sf" style="font-size:26px;color:var(--co)">This review does not exist, or it has moved.</p><p style="margin-top:24px"><a class="cta" style="background:var(--ch);color:var(--ink)" href="reviews.html">See all reviews</a></p></section>`;
     msApplyShift();return;
   }
-  const t=msTotal(r), band=msBand(t), id=ytId(r.youtube), sf=r.sfactor||{}, notes=r.notes||{};
+  const vids=[].concat(r.youtube||[]).filter(Boolean), posters=[].concat(r.poster||[]);
+  const t=msTotal(r), band=msBand(t), id=ytId(vids[0]), sf=r.sfactor||{}, notes=r.notes||{};
   document.title=r.car+' review, Shift Score '+t+' | Missing Shift';
   const others=M.reviews.filter(x=>x!==r).slice(0,3);
   main.innerHTML=`
@@ -137,8 +142,9 @@ function render(){
   </section>
   <nav class="tabs wrap" aria-label="In this review"><a href="#${E(r.slug)}" data-go="film">The film</a><a href="#${E(r.slug)}" data-go="marks">The ten marks</a><a href="#${E(r.slug)}" data-go="sfactor">S Factor</a>${(r.article||[]).length?`<a href="#${E(r.slug)}" data-go="story">The story</a>`:''}</nav>
   <section class="sec wrap" id="film">
-    <div class="sh"><h2 class="x shift">The film</h2>${id?`<a href="https://www.youtube.com/watch?v=${id}">Watch on YouTube</a>`:''}</div>
-    <div class="video${/\/shorts\//.test(r.youtube||"")?" vert":""}${!r.poster&&r.portrait?` port" style="--bg:url('${E(r.img)}')`:''}" id="vid"><img src="${E(r.poster||r.img)}" alt="">${id?`<button type="button" id="playv" aria-label="Play the film">${'<span class="play">'+msPlay+'</span>'}<span>Play the film</span></button>`:'<div class="soon"><span class="play" style="opacity:.6">'+msPlay+'</span><span>The film lands on YouTube soon</span></div>'}</div>
+    <div class="sh"><h2 class="x shift">${vids.length>1?'The films':'The film'}</h2>${vids.length>1?`<a href="https://www.youtube.com/@TheMissingShift">Missing Shift on YouTube</a>`:id?`<a href="https://www.youtube.com/watch?v=${id}">Watch on YouTube</a>`:''}</div>
+    ${vids.length?`<div class="vids${vids.length>1?' many':''}">${vids.map((u,k)=>{const vid=ytId(u), f=(M.films||[]).find(x=>ytId(x.url)===vid);return `<figure class="vf"><div class="video${/\/shorts\//.test(u)?" vert":""}" data-yt="${vid}"><img src="${E(posters[k]||posters[0]||r.img)}" alt=""><button type="button" class="playv" aria-label="Play the film"><span class="play">${msPlay}</span><span>Play the film</span></button></div>${vids.length>1&&f?`<figcaption>${E(f.title)}</figcaption>`:''}</figure>`}).join('')}</div>`
+    :`<div class="video${!r.poster&&r.portrait?` port" style="--bg:url('${E(r.img)}')`:''}"><img src="${E(r.poster||r.img)}" alt=""><div class="soon"><span class="play" style="opacity:.6">${msPlay}</span><span>The film lands on YouTube soon</span></div></div>`}
   </section>
   <section class="sec wrap" id="marks" style="padding-top:0">
     <div class="sh"><h2 class="x shift">The ten marks</h2><a href="shift-score.html">How the Shift Score works</a></div>
@@ -153,8 +159,7 @@ function render(){
   ${(r.article||[]).length?`<section class="sec wrap" id="story"><div class="sh"><h2 class="x shift">The story</h2></div><div class="art"><div class="body">${r.article.map(p=>p.startsWith('## ')?`<h2>${E(p.slice(3))}</h2>`:`<p>${E(p)}</p>`).join('')}</div>
     <aside class="specs"><h3>The car</h3><ul>${(r.spec||[]).map(s=>`<li>${E(s)}</li>`).join('')}</ul></aside></div></section>`:''}
   ${others.length?`<section class="sec wrap" style="padding-top:0"><div class="sh"><h2 class="x shift">More reviews</h2><a href="reviews.html">All reviews</a></div><div class="more">${others.map(o=>`<a href="review.html#${E(o.slug)}"><div class="thumb${msPort(o)}"><img src="${E(o.img)}" alt="" loading="lazy"></div><h3 class="x">${E(o.car)}</h3><span>Shift Score ${msTotal(o)}</span></a>`).join('')}</div></section>`:''}`;
-  const pb=document.getElementById('playv');
-  if(pb)pb.addEventListener('click',()=>{document.getElementById('vid').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${E(r.car)} film" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`});
+  main.querySelectorAll('.playv').forEach(b=>b.addEventListener('click',()=>{const v=b.closest('.video');v.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${v.dataset.yt}?autoplay=1&rel=0" title="${E(r.car)} film" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`}));
   main.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById(a.dataset.go).scrollIntoView({behavior:'smooth'})}));
   msApplyShift();
   window.scrollTo(0,0);

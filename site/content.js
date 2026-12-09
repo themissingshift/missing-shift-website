@@ -4,7 +4,7 @@
    {title:'Title of the film', show:'Driven', car:'Car name', length:'14:05', img:'img/photo.jpg', url:'https://www.youtube.com/watch?v=XXXX'}
    For a YouTube Short, add vertical:true and use a tall photo.
 
-   REVIEW, add at the top of reviews. It opens at review.html#slug. Every category in scoring gets a mark out of 10 (half points allowed), with a one line note. Marks are given against the car's class only, so segment must be one of the classes listed further down (Full size SUV, Sports car, GT...). The Shift Score is their total, out of 100:
+   REVIEW, add at the top of reviews. youtube and poster can be lists when a car has more than one film. It opens at review.html#slug. Every category in scoring gets a mark out of 10 (half points allowed), with a one line note. Marks are given against the car's class only, so segment must be one of the classes listed further down (Full size SUV, Sports car, GT...). The Shift Score is their total, out of 100:
    {slug:'car-name', car:'Car name', segment:'Full size SUV', date:'January 2027', verdict:'One line verdict.', img:'img/photo.jpg', spec:['Engine','Power','One more fact'],
     youtube:'https://www.youtube.com/watch?v=XXXX',
     scores:{'Engine':9, 'Performance':9, 'Chassis':8, 'Design':9, 'Cabin':7, 'Tech':6, 'Daily':5, 'Value':6, 'Ownership':7, 'S Factor':9},
@@ -22,6 +22,7 @@ window.MS = {
   email: 'contact@themissingshift.com',
 
   films: [
+    {title:'The Audi SQ9 is a fully furnished studio with a V8', show:'Shorts', car:'Audi SQ9', length:'Short', img:'img/audi_sq9_studio_short.jpg', url:'https://youtube.com/shorts/pYKbgwEKE-8', vertical:true},
     {title:'This Audi SQ9 draws its turn signals on the road', show:'Shorts', car:'Audi SQ9', length:'Short', img:'img/audi_sq9_short.jpg', url:'https://youtube.com/shorts/l0T4aA8Ix0g', vertical:true}
   ],
   reviews: [
@@ -70,7 +71,7 @@ window.MS = {
       'The Valhalla is the hybrid hypercar Aston Martin should have built ten years ago, and it was worth the wait. A brilliant flat plane V8, a chassis that feels glued to the road and a design that is unmistakably Aston, at a price that makes its rivals look greedy. You cannot live with it every day, but nobody buys one for that. Shift Score, 80. Brilliant.']},
     {slug:'audi-sq9', car:'Audi SQ9', segment:'Full size SUV', date:'Los Angeles, November 2026', verdict:'The Germans asked the Americans what they wanted. The Americans said bigger. Audi delivered, with a V8 and a light show.', img:'img/audi_sq9_front.jpg',
      spec:['4.0 twin turbo V8','591 hp','590 lb ft','0 to 60 mph in 3.8 s','5.3 m long','Seven seats','547 litres behind the third row','From $119,395'],
-     youtube:'https://youtube.com/shorts/l0T4aA8Ix0g', poster:'img/audi_sq9_short.jpg',
+     youtube:['https://youtube.com/shorts/l0T4aA8Ix0g','https://youtube.com/shorts/pYKbgwEKE-8'], poster:['img/audi_sq9_short.jpg','img/audi_sq9_studio_short.jpg'],
      scores:{'Engine':7.5, 'Performance':8, 'Chassis':7.5, 'Design':8.5, 'Cabin':7, 'Tech':7, 'Daily':9, 'Value':9, 'Ownership':7.5, 'S Factor':9.5},
      notes:{
       'Engine':'A brilliant 4.0 twin turbo V8 for a car this size, with enough power to be properly entertaining. The catch is real turbo lag: press the pedal and wait before it launches.',
