@@ -23,8 +23,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="brand.css?v=20261209d">
-<link rel="stylesheet" href="pages.css?v=20261209d">
+<link rel="stylesheet" href="brand.css?v=20261209e">
+<link rel="stylesheet" href="pages.css?v=20261209e">
 <style>
 /* VOICE: a cinema before the lights go down, the film comes first
    IDEA: a streaming channel for car films, with a Shift Score for every review
@@ -81,10 +81,12 @@ a.row:hover h3{text-decoration:underline;text-decoration-color:var(--ol);text-de
 .next h3{margin:6px 0 0;font-size:clamp(18px,1.8vw,22px)}
 @media(max-width:760px){.next{grid-template-columns:1fr}}
 .mg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
-.mg .cv{position:relative;aspect-ratio:2/3;width:100%;max-width:400px;justify-self:center;border-radius:4px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(243,240,231,.1);transform:rotate(3deg)}
+.mg .cv{position:relative;aspect-ratio:4/5;width:100%;max-width:400px;justify-self:center;border-radius:4px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(243,240,231,.1);transform:rotate(3deg)}
 .mg .cv img{width:100%;height:100%;object-fit:cover}
-.mg .cv .mast{position:absolute;top:6%;left:7%;color:var(--ink)}
+.mg .cv .mast{position:absolute;top:6%;left:7%;text-shadow:0 2px 18px rgba(0,0,0,.35);color:var(--ch)}
+.mg .credit{margin:22px 0 0;font-size:13px;font-weight:700;color:var(--co)}
 .mg .cv .mast .x{font-size:clamp(28px,3.4vw,44px)}
+.mg .cv .pc{position:absolute;right:5%;bottom:3.5%;font-size:10px;font-weight:700;letter-spacing:.04em;color:rgba(243,240,231,.75)}
 .mg .cv .mast .sf{font-size:20px;margin-top:6px}
 .mg h2{font-size:clamp(36px,5.6vw,80px)}
 .mg p{font-size:clamp(22px,2.4vw,30px);line-height:1.2;margin:18px 0 26px;color:var(--co)}
@@ -141,8 +143,9 @@ a.row:hover h3{text-decoration:underline;text-decoration-color:var(--ol);text-de
 <section class="sec wrap" id="magazine"><div class="mg">
   <div><p class="sf" style="margin:0 0 8px;font-size:22px;color:var(--ch)">Issue 01</p><h2 class="x shift">Read it on paper</h2>
   <p class="sf">Long reads, big photographs, printed on thick paper. Made for the coffee table and the glovebox.</p>
-  <a class="cta" href="magazine.html">See the magazine</a></div>
-  <div class="cv"><img src="img/cover_mountain.jpg" alt="Cover of Missing Shift magazine, a car on a mountain road" loading="lazy"><div class="mast"><span class="x">Missing<br>Shift</span><div class="sf">Issue 01</div></div></div>
+  <a class="cta" href="magazine.html">See the magazine</a>
+  <p class="credit">Cover photograph by David Fu, Cedo Studio.</p></div>
+  <div class="cv"><img src="img/cover_bugatti.jpg" alt="Cover of Missing Shift magazine, a Bugatti in front of the Wynn tower in Las Vegas" loading="lazy"><div class="mast"><span class="x">Missing<br>Shift</span><div class="sf">Issue 01</div></div><span class="pc">Photograph David Fu, Cedo Studio</span></div>
 </div></section>
 
 <section class="nlb sec nl" id="newsletter"><div class="wrap">
@@ -160,9 +163,9 @@ a.row:hover h3{text-decoration:underline;text-decoration-color:var(--ol);text-de
 </main>
 <footer class="ft" id="ft"></footer>
 
-<script src="content.js?v=20261209d"></script>
+<script src="content.js?v=20261209e"></script>
 <script>if(location.protocol==='file:')document.write('<script src="preview.js"><\/script>')</script>
-<script src="site.js?v=20261209d"></script>
+<script src="site.js?v=20261209e"></script>
 <script>
 {
 const M=window.MS, E=msEsc, C=M.scoring;

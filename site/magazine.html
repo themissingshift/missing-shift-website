@@ -13,8 +13,8 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="brand.css?v=20261209d">
-<link rel="stylesheet" href="pages.css?v=20261209d">
+<link rel="stylesheet" href="brand.css?v=20261209e">
+<link rel="stylesheet" href="pages.css?v=20261209e">
 <style>
 /* VOICE: a printed issue on the table, heavy paper, calm and confident
    IDEA: the magazine cover itself, and its contents page
@@ -26,10 +26,12 @@
 .mh .lede{font-size:clamp(22px,2.5vw,32px);line-height:1.2;color:var(--co);margin:20px 0 0;max-width:30ch}
 .mh .kick{font-weight:800;font-size:14px;color:var(--co);margin:0 0 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .mh .kick .tag{background:var(--ol);color:var(--ch);padding:4px 10px;border-radius:4px}
-.cv{position:relative;aspect-ratio:2/3;width:100%;max-width:430px;justify-self:center;border-radius:4px;overflow:hidden;box-shadow:0 50px 90px -30px rgba(0,0,0,.95),0 0 0 1px rgba(243,240,231,.1);transform:rotate(3deg)}
+.cv{position:relative;aspect-ratio:4/5;width:100%;max-width:430px;justify-self:center;border-radius:4px;overflow:hidden;box-shadow:0 50px 90px -30px rgba(0,0,0,.95),0 0 0 1px rgba(243,240,231,.1);transform:rotate(3deg)}
 .cv img{width:100%;height:100%;object-fit:cover}
-.cv .mast{position:absolute;top:6%;left:7%;right:7%;color:var(--ink)}
+.cv .mast{position:absolute;top:6%;left:7%;text-shadow:0 2px 18px rgba(0,0,0,.35);right:7%;color:var(--ch)}
+.mh .credit{margin-top:18px;padding-top:14px;border-top:1px solid rgba(243,240,231,.18);color:var(--co)}
 .cv .mast .x{font-size:clamp(30px,3.8vw,48px)}
+.cv .pc{position:absolute;right:5%;bottom:3.5%;font-size:10px;font-weight:700;letter-spacing:.04em;color:rgba(243,240,231,.75)}
 .cv .mast .sf{font-size:22px;margin-top:6px}
 @media(max-width:800px){.mh{grid-template-columns:1fr}.cv{order:-1;max-width:300px}}
 .paper{background:var(--ch);color:var(--ink)}
@@ -68,9 +70,10 @@
       <div class="ok">Reserved. You will hear first when Issue 01 can be ordered.</div>
       <div class="err">That didn't go through. Try again, or write to contact@themissingshift.com.</div>
       <p class="fine">No payment now. You join The Gearbox and hear first, the day Issue 01 can be ordered.</p>
+      <p class="fine credit">Cover: the Bugatti stand at the Concours at Wynn Las Vegas. Photograph by David Fu, Cedo Studio.</p>
     </div>
   </div>
-  <div class="cv"><img src="img/cover_mountain.jpg" alt="Cover of Missing Shift magazine, a car on a mountain road"><div class="mast"><span class="x">Missing<br>Shift</span><div class="sf" id="cn"></div></div></div>
+  <div class="cv"><img src="img/cover_bugatti.jpg" alt="Cover of Missing Shift magazine, a Bugatti in front of the Wynn tower in Las Vegas"><div class="mast"><span class="x">Missing<br>Shift</span><div class="sf" id="cn"></div></div><span class="pc">Photograph David Fu, Cedo Studio</span></div>
 </section>
 
 <section class="sec wrap" id="stories" hidden>
@@ -95,8 +98,8 @@
 </div></section>
 </main>
 <footer class="ft" id="ft"></footer>
-<script src="content.js?v=20261209d"></script>
-<script src="site.js?v=20261209d"></script>
+<script src="content.js?v=20261209e"></script>
+<script src="site.js?v=20261209e"></script>
 <script>
 {
 const I=window.MS.issue, E=msEsc;
