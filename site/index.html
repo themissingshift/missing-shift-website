@@ -23,8 +23,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="brand.css?v=20261209b">
-<link rel="stylesheet" href="pages.css?v=20261209b">
+<link rel="stylesheet" href="brand.css?v=20261209c">
+<link rel="stylesheet" href="pages.css?v=20261209c">
 <style>
 /* VOICE: a cinema before the lights go down, the film comes first
    IDEA: a streaming channel for car films, with a Shift Score for every review
@@ -133,6 +133,11 @@ a.row:hover h3{text-decoration:underline;text-decoration-color:var(--ol);text-de
   <div class="next" id="next"></div>
 </section>
 
+<section class="sec wrap" style="padding-top:0" id="stories" hidden>
+  <div class="sh"><h2 class="x shift">Stories</h2><a href="magazine.html">All stories</a></div>
+  <div class="stl"></div>
+</section>
+
 <section class="sec wrap" id="magazine"><div class="mg">
   <div><p class="sf" style="margin:0 0 8px;font-size:22px;color:var(--ch)">Issue 01</p><h2 class="x shift">Read it on paper</h2>
   <p class="sf">Long reads, big photographs, printed on thick paper. Made for the coffee table and the glovebox.</p>
@@ -155,9 +160,9 @@ a.row:hover h3{text-decoration:underline;text-decoration-color:var(--ol);text-de
 </main>
 <footer class="ft" id="ft"></footer>
 
-<script src="content.js?v=20261209b"></script>
+<script src="content.js?v=20261209c"></script>
 <script>if(location.protocol==='file:')document.write('<script src="preview.js"><\/script>')</script>
-<script src="site.js?v=20261209b"></script>
+<script src="site.js?v=20261209c"></script>
 <script>
 {
 const M=window.MS, E=msEsc, C=M.scoring;
@@ -179,6 +184,7 @@ if(M.reviews.length){
 if(M.upcoming.length){
   document.getElementById('next').innerHTML=M.upcoming.slice(0,3).map(u=>`<div><span class="w">Coming ${E(u.when)}</span><h3 class="x">${E(u.car)}</h3></div>`).join('');
 }
+msStories('stories',3);
 msApplyShift();
 }
 </script>

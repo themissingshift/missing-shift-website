@@ -71,3 +71,14 @@ body{background:var(--ink);color:var(--ch)}
 /* preview notice, only on your Mac */
 .pv{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);white-space:nowrap;z-index:50;background:var(--ch);color:var(--ink);font:700 13px/1.3 'Archivo',sans-serif;padding:8px 14px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.4);text-align:center}
 @media(max-width:600px){.pv{font-size:11px;padding:6px 10px;white-space:normal;width:max-content;max-width:calc(100vw - 24px)}}
+
+/* Stories list (magazine page and homepage) */
+.stl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,36px)}
+.stc{display:block}
+.stc .thumb{aspect-ratio:3/2;border-radius:6px}
+.stc .k{margin:16px 0 6px;font-size:14px;font-weight:800;color:var(--co)}
+.stc h3{font-size:clamp(24px,2.8vw,40px);line-height:1}
+.stc p.sf{margin:12px 0 14px;font-size:clamp(20px,1.9vw,24px);line-height:1.25;color:var(--co);max-width:40ch}
+.stc:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.stc:first-child .k{margin-top:0}
+@media(max-width:800px){.stl{grid-template-columns:1fr}.stc:first-child{display:block}.stc:first-child .k{margin-top:16px}}

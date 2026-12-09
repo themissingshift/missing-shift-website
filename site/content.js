@@ -109,6 +109,40 @@ window.MS = {
   ],
   upcoming: [],
 
+  /* STORIES: articles. Newest first. Opens at story.html#slug.
+     body lines: '## Heading', plain paragraphs, or '!img|src|caption|credit' for a photo (never cropped). */
+  stories: [
+    {slug:'pagani-huayra-70-trilogy', title:'Three Huayras for Horacio', kicker:'Concours at Wynn Las Vegas', date:'October 2026',
+     dek:'For Horacio Pagani\'s 70th birthday, his atelier built three Huayras that look nothing alike. In Las Vegas, all three stood together for the first time.',
+     img:'img/pagani_huayra70_trilogy.jpg', credit:'Photograph by David Fu, Cedo Studio',
+     caption:'The Huayra 70 trilogy at the Pagani pavilion. Trionfo on the left, Anima in front, Derecho on the right.',
+     facts:['Three cars, all one of a kind','Built by Grandi Complicazioni','Huayra Roadster base','6.0 twin turbo AMG V12','Seven speed Xtrac manual','Rear wheel drive','Shown together first at Wynn, 31 October 2026'],
+     body:[
+      '## Seventy',
+      'Horacio Pagani was born in Casilda, Argentina, on 10 November 1955. When he turned 70, his company did what it does best and built him a present nobody else could make: three Huayras, each one different, each one made by Grandi Complicazioni, the department at San Cesario sul Panaro that turns one client\'s idea into one car. Together they are the Huayra 70.',
+      'It is not the first time. Ten years earlier, the Zonda HP Barchetta marked his 60th. This time the birthday got a trilogy.',
+      '## One lawn, three cars',
+      'On 31 October 2026, at the Concours at Wynn Las Vegas, Horacio Pagani pulled the cover off the third and final car himself, ten days before his 71st birthday. Then something happened that had never happened before: all three Huayra 70s stood together in public, in front of the Pagani pavilion, part of a record gathering of 43 Paganis on the lawn.',
+      'I have seen a lot of Paganis. I had never seen three cars built on the same idea look this different from one another.',
+      '!img|img/pagani_lawn_wynn.jpg|Part of the 43 Paganis gathered on the lawn at Wynn.|',
+      '## Trionfo',
+      'The first. Trionfo means triumph, and it was unveiled by Horacio at the factory at the start of 2026, then delivered to a private collection in the United States. It wears green tinted exposed carbon with bright orange on the bonnet, the front intakes, the side skirts, the roof scoop and the rear.',
+      'Calling it a Huayra with a special paint job would be wrong. According to Pagani, only the doors and the window frames were carried over. It has new twin pod headlights in the style of the Codalunga, a new rear bumper and diffuser, and a swan neck rear wing. Its owner says the V12 makes 834 hp.',
+      '## Derecho',
+      'The second arrived at the Goodwood Festival of Speed in July 2026. A derecho is a rare and violent windstorm that travels in a straight line, and Pagani wanted the car to carry that force. The carbon is finished in two colours, orange and blue, with a herringbone pattern, trimmed with solid milled aluminium anodised in Glossy Titanium and new Huayra 70 Titanium wheels.',
+      'Inside, white leather meets dark blue, and a few touches of orange on the steering wheel and the gear lever pick up the outside. Pagani quotes 864 PS, about 852 hp.',
+      '## Anima',
+      'The last one closes the trilogy. Anima means soul in Italian, and its designer at Grandi Complicazioni, Lorenzo Kerkoc, spent a year with its owner building it. The body is exposed blue carbon with a Custom Metallic finish that contains real diamond dust, so it sparkles when the sun hits it. Inky Blue details, Inky Blue diamond cut wheels, and stripes of platinum leaf applied by hand on the front splitter, the doors, the engine cover and the rear wing supports.',
+      'The cabin feels like the inside of a watch: milk coloured leather, Inky Blue carbon and milled metal everywhere you look. Pagani has not published any performance figures for it, and somehow that feels right. This one was never about the numbers.',
+      '!img|img/pagani_huayra70_anima_stand.jpg|The Anima on the Pagani stand at Wynn.|',
+      '## Three pedals',
+      'Under the three different suits, the recipe is the same. Each car starts from the Huayra Roadster, with the twin turbo 6.0 litre V12 that Mercedes AMG builds for Pagani, driving the rear wheels only. And each one has a seven speed Xtrac manual gearbox, the one Pagani first fitted to the one off Huayra Epitome in 2024, more than a decade after the Huayra was launched.',
+      'The Utopia replaced the Huayra in 2022. Four years later, the Huayra is still the car Pagani uses to say the most personal things.',
+      '## Why it matters',
+      'Most companies celebrate a founder with a limited edition: one design, a numbered plaque, a few hundred cars. Pagani built three cars and made each one completely different, because that is the point of the company. You do not buy a Pagani. You build one with them.',
+      'Standing in front of the pavilion, with the Trionfo, the Derecho and the Anima side by side, that was the lesson. Three Huayras, one birthday, and not a single thing in common except the man they were made for.']}
+  ],
+
   shows: [
     {name:'Driven', line:'One car, one proper road, one honest verdict.', img:'img/alfa4c_road.jpg'},
     {name:'Cult', line:'The cars everyone forgot and nobody should have.', img:'img/volvo850.jpg'},

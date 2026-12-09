@@ -13,8 +13,8 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="brand.css?v=20261209b">
-<link rel="stylesheet" href="pages.css?v=20261209b">
+<link rel="stylesheet" href="brand.css?v=20261209c">
+<link rel="stylesheet" href="pages.css?v=20261209c">
 <style>
 /* VOICE: a printed issue on the table, heavy paper, calm and confident
    IDEA: the magazine cover itself, and its contents page
@@ -73,6 +73,11 @@
   <div class="cv"><img src="img/cover_mountain.jpg" alt="Cover of Missing Shift magazine, a car on a mountain road"><div class="mast"><span class="x">Missing<br>Shift</span><div class="sf" id="cn"></div></div></div>
 </section>
 
+<section class="sec wrap" id="stories" hidden>
+  <div class="sh"><h2 class="x shift">Read now</h2></div>
+  <div class="stl"></div>
+</section>
+
 <section class="paper sec"><div class="wrap">
   <div class="sh"><h2 class="x shift">In every issue</h2></div>
   <div class="toc" id="toc"></div>
@@ -90,8 +95,8 @@
 </div></section>
 </main>
 <footer class="ft" id="ft"></footer>
-<script src="content.js?v=20261209b"></script>
-<script src="site.js?v=20261209b"></script>
+<script src="content.js?v=20261209c"></script>
+<script src="site.js?v=20261209c"></script>
 <script>
 {
 const I=window.MS.issue, E=msEsc;
@@ -101,6 +106,7 @@ document.getElementById('cn').textContent=I.n;
 document.getElementById('lede').textContent=I.lede;
 document.getElementById('toc').innerHTML=I.sections.map(s=>`<div><h3 class="x">${E(s.k)}</h3><p class="sf">${E(s.d)}</p></div>`).join('');
 document.getElementById('made').innerHTML=I.made.map(m=>`<div>${E(m)}</div>`).join('');
+msStories('stories');
 msApplyShift();
 }
 </script>
