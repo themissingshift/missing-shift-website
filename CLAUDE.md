@@ -11,6 +11,7 @@ Live at https://themissingshift.com
 * Everything the public sees is in the `site/` folder. Nothing outside `site/` is served.
 * Commit and push to `main`. The Hetzner server (2.29.204.207, project "The Missing Shift") pulls from GitHub every two minutes, so a push is live within two minutes. No build step, no deploy command.
 * Publish changes yourself (commit and push) once Elyes approves them. Do not ask him to run git.
+* Every time content.js, site.js, brand.css or pages.css changes, bump the `?v=` stamp on those links in every HTML page (for example `?v=20261209a` becomes `?v=20261210a`). Without it, browsers keep showing the old copy.
 
 ## Files
 * `site/index.html` is the homepage (the "Night Shift" design).
