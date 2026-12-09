@@ -25,7 +25,7 @@ window.MS = {
     {title:'This Audi SQ9 draws its turn signals on the road', show:'Shorts', car:'Audi SQ9', length:'Short', img:'img/audi_sq9_short.jpg', url:'https://youtube.com/shorts/l0T4aA8Ix0g', vertical:true}
   ],
   reviews: [
-    {slug:'aston-martin-valhalla', car:'Aston Martin Valhalla', segment:'Hypercar', date:'December 2026', verdict:'Aston Martin joined the hybrid hypercar battle of the 2010s, a little more than a decade late. It was worth the wait.', img:'img/aston_valhalla_front.jpg', portrait:true,
+    {slug:'aston-martin-valhalla', car:'Aston Martin Valhalla', segment:'Hypercar', date:'December 2026', verdict:'Aston Martin joined the hybrid hypercar battle of the 2010s, a little more than a decade late. It was worth the wait.', img:'img/aston_valhalla_wide.jpg', textBelow:true,
      spec:['4.0 twin turbo flat plane V8','Three electric motors','1,064 hp combined','1,100 Nm','0 to 100 km/h in 2.5 s','350 km/h, limited','14 km on electric power','999 built, coupe and Spider','From about $1.05 million'],
      scores:{'Engine':9, 'Performance':9, 'Chassis':9.5, 'Design':9, 'Cabin':8, 'Tech':8, 'Daily':4, 'Value':9.5, 'Ownership':5.5, 'S Factor':8.5},
      notes:{

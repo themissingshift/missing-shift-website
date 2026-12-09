@@ -10,8 +10,8 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="brand.css?v=20261209a">
-<link rel="stylesheet" href="pages.css?v=20261209a">
+<link rel="stylesheet" href="brand.css?v=20261209b">
+<link rel="stylesheet" href="pages.css?v=20261209b">
 <style>
 /* VOICE: a road test you can trust, the verdict first and every mark shown
    IDEA: a race result board, the number first, then the evidence
@@ -72,6 +72,8 @@
 .sfb .in.port .pic img{aspect-ratio:auto;height:auto;display:block}
 @media(max-width:1000px){.sfb .in.port{grid-template-columns:minmax(0,1fr) auto}.sfb .in.port .pic{grid-column:1/-1;grid-row:auto;max-width:480px;margin-top:24px}}
 .rh.port::after{display:none}
+.rh.below::after{display:none}
+.rh.below .wrap{position:static;padding-top:clamp(28px,3vw,44px)}
 .rh.port::before{content:"";position:absolute;inset:-60px;background:var(--bg) center/cover;filter:blur(50px) brightness(.45);opacity:.55}
 .rh.port .wrap{position:relative;--pw:calc(min(84vh,880px)*.75);grid-template-columns:minmax(0,1fr) var(--pw);grid-template-areas:"t p" "b p";align-items:center;column-gap:clamp(28px,5vw,80px);row-gap:28px;padding-block:clamp(32px,4vw,64px)}
 .rh.port .wrap>div:first-child{grid-area:t;align-self:end}
@@ -106,9 +108,9 @@
 <header class="hd" id="hd"></header>
 <main id="main"></main>
 <footer class="ft" id="ft"></footer>
-<script src="content.js?v=20261209a"></script>
+<script src="content.js?v=20261209b"></script>
 <script>if(location.protocol==='file:')document.write('<script src="preview.js"><\/script>')</script>
-<script src="site.js?v=20261209a"></script>
+<script src="site.js?v=20261209b"></script>
 <script>
 {
 const M=window.MS, E=msEsc, C=M.scoring, main=document.getElementById('main');
@@ -125,7 +127,7 @@ function render(){
   document.title=r.car+' review, Shift Score '+t+' | Missing Shift';
   const others=M.reviews.filter(x=>x!==r).slice(0,3);
   main.innerHTML=`
-  <section class="rh${r.portrait?' port':''}"${r.portrait?` style="--bg:url('${E(r.img)}')"`:''}>${r.portrait?'':`<img src="${E(r.img)}" alt="${E(r.car)}">`}
+  <section class="rh${r.portrait?' port':''}${r.textBelow?' below':''}"${r.portrait?` style="--bg:url('${E(r.img)}')"`:''}>${r.portrait?'':`<img src="${E(r.img)}" alt="${E(r.car)}">`}
     <div class="wrap">
       <div><p class="kick"><a href="reviews.html">Review</a><span>${E(r.date||'')}</span>${msTag(r)}</p>
         <h1 class="x shift">${E(r.car)}</h1><p class="verdict sf">${E(r.verdict)}</p></div>
